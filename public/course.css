@@ -24,3 +24,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .frame:has(.sheet) .mark{top:auto;bottom:1%;opacity:.56}
 video{background:#102540;aspect-ratio:16/9}
 @media(max-width:550px){header{padding:12px}h2{font-size:24px}h3{font-size:17px}article,details,fieldset{margin:12px 0;padding:16px}nav button,form button{width:100%}input,textarea{min-width:0}.row small{max-width:65%;overflow-wrap:anywhere}}
+.admin :is(input,textarea,select){font-size:17px!important;line-height:1.45;scroll-margin-block:18px;box-sizing:border-box}
+html:has(.admin){-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body:has(.admin){padding-bottom:max(96px,env(safe-area-inset-bottom));padding-top:max(15px,env(safe-area-inset-top))}

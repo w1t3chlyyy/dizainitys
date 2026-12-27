@@ -304,3 +304,25 @@ dialog .btn:hover{background:#044eb3;color:white}
 #notice:not(:empty){margin-top:12px;color:#9e3524;font-size:14px}
 @media(max-width:480px){dialog[open]{padding:22px 17px;border-radius:20px}dialog .close{right:13px;top:14px}dialog h2{margin:18px 0 14px}.modes button{font-size:13px}dialog .modes{margin:15px 0}dialog .btn{font-size:15px}}
 .modes button[aria-pressed="true"]{background:#133e73;color:white}.modes button[aria-pressed="false"]{background:transparent;color:#344d70}
+#prices .priceIntro{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+#prices .priceIntro h2{text-align:left;margin:12px 0 0}
+.studentLink{display:inline-flex;align-items:center;gap:12px;padding:11px 17px;border-radius:14px;color:#084ca4;background:#edf5ff;font-weight:600}
+.studentLink:hover{background:#daecff}
+.pick{display:none}
+.tier .charge{margin-bottom:16px}
+.tier .btn{margin-bottom:0}
+.tier .tierbody{padding-block:22px 28px}
+#prices .basic .tierhead{background:#f0f5fb;color:#173354}
+#prices .standard .tierhead{background:#e6f6f0;color:#005c45}
+#prices .premium .tierhead{background:linear-gradient(115deg,#102f57,#076953);color:white}
+#prices .premium .tierhead p{color:#fff}
+#prices .tierhead p{background:transparent}
+#prices .premium .btn{background:#05634c}
+#prices .tier{scroll-margin-top:12px}
+@media(max-width:990px){
+ #prices .priceIntro{gap:14px}
+ #prices .pick{display:flex;gap:4px;background:#edf3fa;border-radius:14px;padding:4px;margin:0 0 16px;position:static;width:100%;height:auto;box-shadow:none}
+ .pick a{flex:1;text-align:center;font-size:clamp(12px,3.4vw,15px);padding:12px 0;font-weight:600;color:#123863;border-radius:10px}
+ .pick a:hover,.pick a:focus{background:white}
+ .priceIntro .studentLink{font-size:14px;padding:9px 13px}
+}

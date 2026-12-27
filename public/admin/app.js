@@ -30,3 +30,14 @@ function showSection(){
  if(view==='students')section.open=true
  if(view&&view!=='stats')requestAnimationFrame(()=>section.scrollIntoView({block:'start'}))
 }
+
+function keepActiveVisible(){
+ const field=document.activeElement
+ if(!field?.matches('.admin input,.admin textarea,.admin select'))return
+ const viewport=window.visualViewport
+ const bottom=(viewport?.height||innerHeight)+(viewport?.offsetTop||0)
+ const delta=field.getBoundingClientRect().bottom-bottom+16
+ if(delta>0)window.scrollBy(0,delta)
+}
+window.visualViewport?.addEventListener('resize',keepActiveVisible)
+document.addEventListener('focusin',()=>setTimeout(keepActiveVisible,350))

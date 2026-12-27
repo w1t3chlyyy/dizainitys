@@ -6,20 +6,24 @@ async function load(n){
  try{
  const {i,name,plan,titles,done,body,video,quiz,files,empty}=await api(null,n)
  if(empty){root.innerHTML='<h1>Декоратор Интерьера</h1><article><h2>Ваш доступ открыт</h2>Первый урок появится здесь после публикации преподавателем.</article><a href="/account/">← В кабинет</a>';return}
- const first=isVK&&i===0
+ const first=isVK&&i===0&&!video&&!files?.length
+ const assets=first?[
+ {type:'image',name:'Глоссарий',src:'/api/course?media=0'},
+ ...['Введение и презентация · 47:28','Создание и данные кабинета · 07:12','Интерфейс кабинета · 04:45'].map((name,j)=>({name,type:'video',src:'/api/course?media='+(j+1)}))
+ ]:files?.length?files.map((f,j)=>({...f,src:'/api/course?course='+course+'&i='+i+'&file='+j})):video?[{type:'video',name:'Видео к уроку',src:video}]:[]
+ const docs=assets.filter(f=>f.type!=='video'),clips=assets.filter(f=>f.type==='video')
+ const caption=f=>esc(f.name.replace(/\.(mp4|webm|mkv|m4v|pdf|png|jpe?g|webp)$/i,'').replace(/^\d+(?:[._-]\d+)*[. _-]+/,'')||f.name)
  const frame=html=>'<div class="frame">'+html+'<span class="mark"><img src="/vk/logo.png" alt="DIZAINITYS"></span></div>'
- root.innerHTML='<div class="row"><small>'+esc(name)+' · '+esc(plan)+'</small><button id="exit">Выйти</button></div><h1>'+(isVK?'ПРОдвижение в ВК':'Декоратор Интерьера')+'</h1>Пройдено уроков '+done+' из '+titles.length+'<progress value="'+done+'" max="'+titles.length+'"></progress><nav>'+titles.map((t,j)=>'<button class="'+(i===j?'active':'')+'" '+(j>done?'disabled':'')+'>'+(j<done?'✓ ':j>done?'🔒 ':'')+(j+1)+'. '+esc(t)+'</button>').join('')+'</nav><section class="lesson-content"><article><small>УРОК '+(i+1)+'</small><h2>'+esc(titles[i])+'</h2><p class="text">'+esc(body)+'</p>'+(first?'<div class="lesson-links"><a href="#glossary">Глоссарий</a><a href="#videos">3 видео</a><a href="#quiz">Тест · '+quiz.length+' вопросов</a></div>':'')+'</article>'+
- (first?'<details id="glossary" open><summary>01 · Глоссарий</summary><p>Нажмите на страницу, чтобы увеличить её.</p><div style="overflow:auto">'+frame('<img class="sheet" draggable="false" src="/api/course?media=0" alt="Глоссарий терминов ВК Рекламы">')+'</div></details><h2 id="videos">02 · Видеоуроки</h2>'+['Введение и презентация · 47:28','Создание и данные кабинета · 07:12','Интерфейс кабинета · 04:45'].map((t,j)=>'<article><h3>'+t+'</h3>'+frame('<video playsinline controls controlsList="nodownload noremoteplayback nofullscreen" disablepictureinpicture preload="none" src="/api/course?media='+(j+1)+'"></video>')+'</article>').join(''):files?.length?files.map((file,j)=>{
- const src='/api/course?course='+course+'&i='+i+'&file='+j
- return '<article><h3>'+esc(file.name)+'</h3>'+ (file.type==='video'?frame('<video playsinline preload="none" src="'+src+'"></video>'):file.type==='image'?frame('<img class="sheet" src="'+src+'">'):'<iframe title="PDF" width="100%" height="560" src="'+src+'#toolbar=0"></iframe><a target="_blank" href="'+src+'">Открыть PDF</a>')+'</article>'
- }).join(''):video?frame('<video playsinline controls controlsList="nodownload" src="'+esc(video)+'"></video>'):'')+
+ const nav='<div class="lesson-links">'+(docs.length?'<a href="#glossary">'+(docs.length===1?caption(docs[0]):'Материалы')+'</a>':'')+(clips.length?'<a href="#videos">'+clips.length+' видео</a>':'')+'<a href="#quiz">Тест · '+quiz.length+' вопр.</a></div>'
+ const materials=docs.map((f,j)=>'<details '+(j===0?'id="glossary" ':'')+'open><summary>'+caption(f)+'</summary>'+(f.type==='image'?'<p>Нажмите на изображение, чтобы увеличить его.</p><div style="overflow:auto">'+frame('<img class="sheet" draggable="false" src="'+esc(f.src)+'" alt="'+caption(f)+'">')+'</div>':'<iframe title="'+caption(f)+'" width="100%" height="560" src="'+esc(f.src)+'#toolbar=0"></iframe><a target="_blank" rel="noopener" href="'+esc(f.src)+'">Открыть PDF</a>')+'</details>').join('')
+ const videos=clips.length?'<h2 id="videos">Видеоуроки</h2>'+clips.map((f,j)=>'<article><h3>'+(j+1)+'. '+caption(f)+'</h3>'+frame('<video playsinline controls controlsList="nodownload noremoteplayback" disablepictureinpicture preload="none" src="'+esc(f.src)+'"></video>')+'</article>').join(''):''
+ root.innerHTML='<div class="row"><small>'+esc(name)+' · '+esc(plan)+'</small><button id="exit">Выйти</button></div><h1>'+(isVK?'ПРОдвижение в ВК':'Декоратор Интерьера')+'</h1>Пройдено уроков '+done+' из '+titles.length+'<progress value="'+done+'" max="'+titles.length+'"></progress><nav>'+titles.map((t,j)=>'<button class="'+(i===j?'active':'')+'" '+(j>done?'disabled':'')+'>'+(j<done?'✓ ':j>done?'🔒 ':'')+(j+1)+'. '+esc(t)+'</button>').join('')+'</nav><section class="lesson-content"><article><small>УРОК '+(i+1)+'</small><h2>'+esc(titles[i])+'</h2><p class="text">'+esc(body)+'</p>'+nav+'</article>'+materials+videos+
  '<h2 id="quiz">Проверочный тест</h2><p>Для зачёта ответьте верно на все вопросы. Тест можно пройти повторно.</p><form>'+quiz.map((q,k)=>'<fieldset><b>'+(k+1)+'. '+esc(q.title)+'</b>'+(q.multi?'<p>Выберите несколько вариантов</p>':'')+q.options.map((o,j)=>'<label><input type="'+(q.multi?'checkbox':'radio')+'" name="q'+k+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'</fieldset>').join('')+'<button>Проверить ответы</button><output></output></form></section>'
  root.querySelectorAll('video').forEach(player)
  root.querySelector('#exit').onclick=async()=>{await api({action:'logout'});location.reload()}
  root.querySelectorAll('nav button').forEach((b,j)=>b.onclick=()=>load(j))
  root.querySelector('.lesson-content').oncontextmenu=e=>e.preventDefault()
- const img=root.querySelector('.sheet')
- if(img)img.onclick=()=>{const f=img.parentNode;f.style.width=f.style.width?'':'1800px'}
+ root.querySelectorAll('.sheet').forEach(img=>img.onclick=()=>{const f=img.parentNode;f.style.width=f.style.width?'':'1800px'})
  root.querySelector('form').onsubmit=async e=>{
  e.preventDefault();msg.textContent=''
  const data=new FormData(e.target),out=e.target.querySelector('output'),answers=quiz.map((_,k)=>data.getAll('q'+k).map(Number))

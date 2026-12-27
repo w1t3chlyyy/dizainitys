@@ -56,3 +56,9 @@ body:has(.admin){padding-bottom:max(96px,env(safe-area-inset-bottom));padding-to
 #people p{padding:14px;background:#f3f7fc;border-radius:12px}
 #files{color:#12576a;overflow-wrap:anywhere}
 @media(max-width:520px){.metrics b{font-size:22px;padding:10px}.metrics span{font-size:11px}.switch button{font-size:14px}.links{font-size:13px}}
+#files{white-space:pre-line}
+.lesson-content iframe{margin:16px 0;border:0;border-radius:16px}
+.player:not(:fullscreen):not(.wide){--corner:clamp(16px,2.2vw,24px);border-radius:var(--corner);overflow:hidden;isolation:isolate;clip-path:inset(0 round var(--corner));background:transparent}
+.player:not(:fullscreen):not(.wide) video{border-radius:var(--corner) var(--corner) 0 0;clip-path:inset(0 round var(--corner) var(--corner) 0 0)}
+.player:not(:fullscreen):not(.wide) .bar{border-radius:0 0 var(--corner) var(--corner)}
+.player.wide video,.player:fullscreen video{border-radius:0}

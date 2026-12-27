@@ -17,7 +17,7 @@ function render({rows,titles}){
  }
  get('#check').onclick=async e=>{
  e.target.disabled=true;get('#files').textContent='Проверяем…'
- try{const {files}=await send('inspect',{video:get('#add').video.value.trim()});get('#files').textContent=files.length?files.map(f=>f.name).join(' · '):'Укажите публичную ссылку Яндекс Диска'}
+ try{const {files,skipped}=await send('inspect',{video:get('#add').video.value.trim()});get('#files').textContent=files.length?'Порядок в уроке\n'+files.map((f,i)=>(i+1)+'. '+f.name).join('\n')+'\n'+(files.length+1)+'. Проверочный тест (вводится ниже)'+(skipped.length?'\n\nПропущены файлы или подпапки: '+skipped.join(', '):''):'Укажите публичную ссылку Яндекс Диска'}
  catch(e){get('#files').textContent=e.message}finally{e.target.disabled=false}
  }
  get('#refresh').onclick=start

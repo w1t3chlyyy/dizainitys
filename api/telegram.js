@@ -105,8 +105,8 @@ async function chat(update){
  if(s.step==='video'){
    if(!action&&!/^https:\/\/[^\s]+$/.test(text))return reply('Нужна ссылка, начинающаяся с https://',[[key('Без видео','video:'+s.id)]],s)
    try{
- const files=await disk.catalog(text)
- return reply((files.length?'С Диска подключено файлов: '+files.length+'\n':'')+'Введите первый вопрос теста.',[],{...s,step:'question',video:text,files})
+ const {files,skipped}=await disk.inspect(text)
+ return reply((files.length?'Порядок в уроке:\n'+files.slice(0,20).map((f,i)=>(i+1)+'. '+short(f.name,85)).join('\n')+'\nВсего файлов: '+files.length+' · Пропущено: '+skipped.length+'\nТест будет в конце.\n':'')+'Введите первый вопрос теста.',[],{...s,step:'question',video:text,files})
  }catch{return retry('Не удалось прочитать Диск. Проверьте публичную ссылку на файл или папку.')}
  }
  if(s.step==='question')return reply('Отправьте варианты ответа одним сообщением, каждый с новой строки, без нумерации.',[],{...s,step:'options',question:text})

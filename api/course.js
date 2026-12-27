@@ -40,7 +40,7 @@ module.exports=async(req,res)=>{
  const decor=(b.admin?b.course:req.query.course)==='decor',key=decor?'lessons-decor':'lessons'
  if(post&&b.admin){
  if(!admin(b.init))return fail(403,'Откройте мини-приложение заново через бота администратора')
- if(b.admin==='inspect')return res.json({files:await disk.catalog(b.video)})
+ if(b.admin==='inspect')return res.json(await disk.inspect(b.video))
  if(b.admin==='invite'){
  if(!valid(b.name)||b.name.length>80)return fail(400,'Укажите имя')
  const code=crypto.randomBytes(16).toString('hex')
@@ -89,9 +89,12 @@ module.exports=async(req,res)=>{
  if(!lessons.length)return res.json({empty:true,titles:[]})
  const i=Number(req.query.i??Math.min(s.done,lessons.length-1)),lesson=lessons[i]
  if(!Number.isInteger(i)||!lesson||i>s.done)return fail(403,'Сначала пройдите предыдущий тест')
+ const materials=disk.order(lesson.files||[])
  if(req.query.file!==undefined){
- const file=lesson.files?.[Number(req.query.file)]
+ const file=materials[Number(req.query.file)]
  if(!file)return fail(404,'Файл не найден')
+ const original=['6bd311a19151e6acf0aeb2bdfc1f06a4','e8d28f6a13950d4980a65b08d7514d3c','86d06172a5f9b17f3e059d892597611f'].indexOf(file.md5)
+ if(original>=0)return await stream(req,res,original+1)
  return await disk.serve(req,res,lesson.video,file)
  }
  let result
@@ -105,6 +108,6 @@ module.exports=async(req,res)=>{
  if(pass&&s.done===i)s.done++
  await db(id,decor?{...user,decor:s}:s)
  }
- res.json({i,name:s.name,tag:id.slice(2,10),plan:s.plan,done:s.done,result,titles:lessons.map(l=>l.title),body:lesson.body,files:lesson.files?.map(({name,type})=>({name,type})),video:lesson.files?.length?null:lesson.video,quiz:lesson.quiz.map(({title,options,key})=>({title,options,multi:key.length>1}))})
+ res.json({i,name:s.name,tag:id.slice(2,10),plan:s.plan,done:s.done,result,titles:lessons.map(l=>l.title),body:lesson.body,files:materials.map(({name,type})=>({name,type})),video:lesson.files?.length?null:lesson.video,quiz:lesson.quiz.map(({title,options,key})=>({title,options,multi:key.length>1}))})
  }catch(e){if(res.headersSent)return res.end();if(e.message==="disk")return fail(400,"Проверьте ссылку на Диск и доступ к файлам");return fail(503,'Не удалось загрузить данные. Попробуйте ещё раз.')}
 }

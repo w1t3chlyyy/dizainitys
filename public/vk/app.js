@@ -41,17 +41,28 @@ month(0)
 $('#questions').innerHTML=faq.map(([q,a])=>item(q,a)).join('')
 const dlg=$('dialog'),field=$('#message'),copy=$('#copy')
 function reset(){copy.textContent='Скопировать текст'}
+function mode(code){
+ $('#demo').hidden=!code
+ $('#contactPanel').hidden=code
+ $('#byCode').setAttribute('aria-pressed',String(code))
+ $('#byVk').setAttribute('aria-pressed',String(!code))
+ $('#notice').textContent=''
+}
+$('#byCode').onclick=()=>mode(true)
+$('#byVk').onclick=()=>mode(false)
+dlg.addEventListener('close',()=>{$('#access').value='';dlg.scrollTop=0})
 function update(){
  const t=$('#tariff').value
  const help=t==='Консультация'
- document.querySelector("#demo").hidden=help
+ $('.modes').hidden=help
+ mode(!help)
  $('#dialogtitle').textContent=help?'Вопрос о курсе':'Запись на курс'
  field.value=help?'Здравствуйте! Помогите, пожалуйста, выбрать тариф курса «ПРОдвижение ВКонтакте 2.0».':'Здравствуйте! Хочу записаться на курс «ПРОдвижение ВКонтакте 2.0», тариф «'+t+'». Подскажите, когда ближайший старт и как оплатить обучение?'
  reset()
 }
 $('#tariff').onchange=update
 field.oninput=reset
-all('[data-choose]').forEach(b=>b.onclick=()=>{$('#tariff').value=b.dataset.choose;update();dlg.showModal()})
+all('[data-choose]').forEach(b=>b.onclick=()=>{$('#tariff').value=b.dataset.choose;update();dlg.showModal();dlg.scrollTop=0})
 $('.close').onclick=()=>dlg.close()
 dlg.onclick=e=>{if(e.target===dlg){const rect=dlg.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dlg.close()}}
 copy.onclick=async()=>{
@@ -99,12 +110,15 @@ adSwitch.forEach((b,i)=>b.addEventListener('click',()=>{
   showAd(i===1)
 }))
 
-document.querySelector('#pay').onclick=async function(){
- this.disabled=true
+$('#demo').onsubmit=async function(e){
+ e.preventDefault()
+ if($('#pay').disabled)return
+ $('#pay').disabled=true
+ $('#notice').textContent='Проверяем код…'
  try{
  const r=await fetch('/api/course',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',plan:document.querySelector('#tariff').value,code:document.querySelector('#access').value.trim()})})
  if(r.ok)location.assign('/learn/')
  else document.querySelector('#notice').textContent=(await r.json()).error
  }catch{document.querySelector('#notice').textContent='Ошибка подключения'}
- finally{this.disabled=false}
+ finally{$('#pay').disabled=false}
 }

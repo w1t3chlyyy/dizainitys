@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ПРОдвижение ВКонтакте 2.0 — онлайн-курс DIZAINITYS</title>
+<meta name="color-scheme" content="only light"><link rel="icon" type="image/png" href="/favicon.png"><title>ПРОдвижение ВКонтакте 2.0 — онлайн-курс DIZAINITYS</title>
 <meta name="description" content="Научитесь привлекать клиентов ВКонтакте, создавать контент с ИИ и управлять рекламным бюджетом самостоятельно. Онлайн-курс DIZAINITYS для владельцев бизнеса и специалистов.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -144,12 +144,20 @@
 </main>
 <footer class="wrap"><a href="/" class="brand" aria-label="На главную DIZAINITYS"><img width="390" height="122" loading="lazy" src="logo.png" alt="DIZAINITYS"></a><a href="/#courses">Все курсы DIZAINITYS</a><a href="https://vk.ru/dizainitys" target="_blank" rel="noopener">Сообщество ВКонтакте</a></footer>
 <dialog aria-labelledby="dialogtitle"><button class="clear close" aria-label="Закрыть"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div class="course-label"><img src="/favicon.png" alt="" width="24" height="24">ПРОдвижение в ВК</div>
 <h2 id="dialogtitle">Запись на курс</h2>
-<div id="demo"><p>Учебная оплата без списания денег. Введите личный код, который вам выдал преподаватель.</p><input type="password" style="padding:12px;width:100%;border:1px solid #aaa;border-radius:10px" id="access" placeholder="Код ученика"><button class="btn" id="pay">Имитировать оплату и начать</button><p role="alert" id="notice"></p></div>
 <label for="tariff">Тариф</label><select id="tariff"><option>Базовый</option><option>Стандарт</option><option>Премиум</option><option>Консультация</option></select>
-<p>Скопируйте текст и отправьте его в сообщения сообщества DIZAINITYS. Администратор подскажет дату старта и условия записи.</p>
+<div class="modes"><button type="button" id="byCode">У меня есть код</button><button type="button" id="byVk">Написать в ВК</button></div>
+<form id="demo">
+<label for="access">Личный код ученика</label>
+<input type="password" id="access" autocomplete="current-password" required placeholder="Введите код от преподавателя">
+<p>Это тестовая оплата. Деньги не спишутся.</p>
+<button type="submit" class="btn" id="pay">Имитировать оплату и начать</button><div role="alert" id="notice"></div>
+</form>
+<div id="contactPanel" hidden>
+<p>Скопируйте сообщение и отправьте его администратору в ВК.</p>
 <label for="message">Ваше сообщение</label><textarea id="message" rows="4"></textarea>
 <button class="btn outline" id="copy" aria-live="polite">Скопировать текст</button>
 <a class="btn" href="https://vk.ru/dizainitys" target="_blank" rel="noopener">Открыть сообщество ВК</a>
-</dialog>
+</div></dialog>
 </body></html>

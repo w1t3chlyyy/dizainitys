@@ -5,8 +5,8 @@ function login(){
 async function load(n){
  msg.textContent=''
  try{
- const {i,name,plan,tag,titles,done,body,video,quiz}=await api(null,n)
- const frame=html=>'<div class="frame">'+html+'<span class="mark">'+esc(name)+' · '+tag+'</span></div>'
+ const {i,name,plan,titles,done,body,video,quiz}=await api(null,n)
+ const frame=html=>'<div class="frame">'+html+'<span class="mark"><img src="/vk/logo.png" alt="DIZAINITYS"></span></div>'
  root.innerHTML='<div class="row"><small>'+esc(name)+' · '+esc(plan)+'</small><button id="exit">Выйти</button></div><h1>ПРОдвижение в ВК</h1>Пройдено уроков '+done+' из '+titles.length+'<progress value="'+done+'" max="'+titles.length+'"></progress><nav>'+titles.map((t,j)=>'<button class="'+(i===j?'active':'')+'" '+(j>done?'disabled':'')+'>'+(j<done?'✓ ':j>done?'🔒 ':'')+(j+1)+'. '+esc(t)+'</button>').join('')+'</nav><section class="lock"><article><small>УРОК '+(i+1)+'</small><h2>'+esc(titles[i])+'</h2><p class="text">'+esc(body)+'</p></article>'+
  (i===0?'<details open><summary>01 · Глоссарий</summary><p>Нажмите на страницу, чтобы увеличить её.</p><div style="overflow:auto">'+frame('<img class="sheet" draggable="false" src="/api/course?media=0" alt="Глоссарий терминов ВК Рекламы">')+'</div></details><h2>02 · Видеоуроки</h2>'+['Введение и презентация · 47:28','Создание и данные кабинета · 07:12','Интерфейс кабинета · 04:45'].map((t,j)=>'<article><h3>'+t+'</h3>'+frame('<video playsinline controls controlsList="nodownload noremoteplayback nofullscreen" disablepictureinpicture preload="none" src="/api/course?media='+(j+1)+'"></video>')+'</article>').join(''):video?frame('<video playsinline controls controlsList="nodownload" src="'+esc(video)+'"></video>'):'')+
  '<h2>Проверочный тест</h2><p>Для зачёта ответьте верно на все вопросы. Тест можно пройти повторно.</p><form>'+quiz.map((q,k)=>'<fieldset><b>'+(k+1)+'. '+esc(q.title)+'</b>'+(q.multi?'<p>Выберите несколько вариантов</p>':'')+q.options.map((o,j)=>'<label><input type="'+(q.multi?'checkbox':'radio')+'" name="q'+k+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'</fieldset>').join('')+'<button>Проверить ответы</button><output></output></form></section>'

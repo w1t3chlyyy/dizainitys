@@ -19,5 +19,14 @@ function render({rows,titles}){
  try{e.submitter.disabled=true;render(await send('add',{title:f.topic.value,body:f.content.value,video:f.video.value,quiz}));scrollTo(0,0)}catch(err){e.submitter.disabled=false;error(err)}
  }
 }
-async function start(){try{render(await send('list'))}catch(e){root.innerHTML='<h1>Кабинет преподавателя</h1>';error(e)}}
+async function start(){try{render(await send('list'));showSection()}catch(e){root.innerHTML='<h1>Кабинет преподавателя</h1>';error(e)}}
 start()
+
+function showSection(){
+ const view=new URLSearchParams(location.search).get('view')
+ const sections={students:'details',invite:'#invite',lesson:'#add',stats:'article'}
+ const section=root.querySelector(sections[view]||'article')
+ if(!section)return
+ if(view==='students')section.open=true
+ if(view&&view!=='stats')requestAnimationFrame(()=>section.scrollIntoView({block:'start'}))
+}

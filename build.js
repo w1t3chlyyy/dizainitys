@@ -1,5 +1,5 @@
 const fs=require('node:fs'),crypto=require('node:crypto')
-for(const dir of ['','vk/','learn/','admin/']){
+for(const dir of ['','vk/','learn/','admin/','account/']){
  const file='public/'+dir+'index.html'
  const html=fs.readFileSync(file,'utf8').replace(/(src|href)="([a-zA-Z0-9_./-]+\.(?:css|js|png))(?:\?v=\w+)?"/g,(_,attr,url)=>{
    const path='public/'+(url.startsWith('/')?'':dir)+url

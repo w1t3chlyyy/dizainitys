@@ -35,3 +35,24 @@ video{background:#102540;aspect-ratio:16/9}
 .admin :is(input,textarea,select){font-size:17px!important;line-height:1.45;scroll-margin-block:18px;box-sizing:border-box}
 html:has(.admin){-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body:has(.admin){padding-bottom:max(96px,env(safe-area-inset-bottom));padding-top:max(15px,env(safe-area-inset-top))}
+.player{background:#0c1930;color:#fff}
+.player video{cursor:pointer;object-fit:contain}
+.player .playCenter{position:absolute;left:50%;top:calc(50% - 26px);transform:translate(-50%,-50%);border-radius:50%;width:60px;height:60px;font-size:23px;background:#136bf1}
+.player .bar{display:flex;align-items:center;gap:6px;padding:6px 12px;font-size:13px;background:#102343}
+.bar button,.bar select{color:white;border:0;padding:6px;background:#213957;min-height:36px;font-size:14px;margin:0;border-radius:8px}
+.bar button:hover{background:#076af1}
+.bar input[type=range]{flex:1;min-width:24px;cursor:pointer;accent-color:#47eabb;padding:0;margin:0}
+.bar span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.player.wide,.player:fullscreen{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;border-radius:0}
+.player.wide video,.player:fullscreen video{flex:1;min-height:0}
+.info:not(:empty){position:absolute;top:3%;left:2%;padding:4px;background:#102343;font-size:13px;max-width:62%}
+@media(max-width:630px){.player .bar{flex-wrap:wrap;justify-content:space-between;gap:4px;padding:7px}.bar input[type=range]{order:-1;flex-basis:100%}.bar button,.bar select{font-size:12px;padding:4px}.bar span{font-size:11px}.player .playCenter{width:46px;height:46px;padding:0;font-size:19px}}
+.metrics,.switch,.links{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.metrics b{flex:1;background:#123452;color:#fff;padding:16px;border-radius:16px;font-size:26px}
+.metrics span{display:block;font-size:13px;color:#ccedff;font-weight:500}
+.switch button{flex:1;background:white;color:#123452;margin:0;padding:12px}
+.switch button.active{background:#0764d8;color:white}
+.links{justify-content:space-between;font-size:14px}
+#people p{padding:14px;background:#f3f7fc;border-radius:12px}
+#files{color:#12576a;overflow-wrap:anywhere}
+@media(max-width:520px){.metrics b{font-size:22px;padding:10px}.metrics span{font-size:11px}.switch button{font-size:14px}.links{font-size:13px}}

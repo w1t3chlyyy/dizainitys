@@ -4,20 +4,9 @@ const headers={apikey:PK,'x-school':SCHOOL}
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex')
 const mac=(k,s)=>crypto.createHmac('sha256',k).update(s).digest()
 const equal=(a,b)=>a?.length===64 && /^[a-f0-9]+$/.test(a) && crypto.timingSafeEqual(Buffer.from(a,'hex'),b)
-async function db(k,v){
- const r=await fetch(SUPA+'/rest/v1/rpc/school',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({k,v})})
- if(!r.ok)throw Error('db')
- return r.json()
-}
-function admin(raw){
- if(!TELEGRAM_BOT_TOKEN||!ADMIN_ID||!raw)return false
- const p=new URLSearchParams(raw),h=p.get('hash')
- p.delete('hash'); p.sort()
- const str=[...p].map(([k,v])=>k+'='+v).join('\n')
- return equal(h,mac(mac('WebAppData',TELEGRAM_BOT_TOKEN),str)) &&
- Math.abs(Date.now()/1000-Number(p.get('auth_date')))<3600 &&
- String(JSON.parse(p.get('user'))?.id)===ADMIN_ID
-}
+const {db,telegram,session,login,row,active}=require('../lib/school')
+const disk=require('../lib/disk')
+function admin(raw){return !!ADMIN_ID&&String(telegram(raw)?.id)===ADMIN_ID}
 const sizes=[912702,349843903,50695720,30736468]
 async function stream(req,res,i){
  const size=sizes[i],range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/)
@@ -48,50 +37,63 @@ module.exports=async(req,res)=>{
  if(!SCHOOL||!PK||!SUPA)return fail(503,'Сервис ещё не настроен')
  const b=req.body||{},post=req.method==='POST'
  if(post&&(!req.headers['content-type']?.startsWith('application/json')||req.headers['sec-fetch-site']==='cross-site'))return fail()
+ const decor=(b.admin?b.course:req.query.course)==='decor',key=decor?'lessons-decor':'lessons'
  if(post&&b.admin){
  if(!admin(b.init))return fail(403,'Откройте мини-приложение заново через бота администратора')
+ if(b.admin==='inspect')return res.json({files:await disk.catalog(b.video)})
  if(b.admin==='invite'){
  if(!valid(b.name)||b.name.length>80)return fail(400,'Укажите имя')
  const code=crypto.randomBytes(16).toString('hex')
- await db('s-'+hash(code),{name:b.name,done:0,tries:0})
+ await db('s-'+hash(code),{name:b.name,course:decor?'decor':'vk',done:0,tries:0})
  return res.json({code})
  }
- const lessons=await db('lessons')
+ const lessons=(await db(key))||[]
  if(b.admin==='add'){
  const {title,body,quiz,video}=b
  if(!valid(title)||!valid(body)||!Array.isArray(quiz)||!quiz.length||quiz.length>50||
  (video&&!/^https:\/\/[^\s]+$/.test(video))||
  !quiz.every(q=>valid(q.title)&&Array.isArray(q.options)&&q.options.length>=2&&q.options.every(valid)&&Array.isArray(q.key)&&q.key.length&&q.key.every((n,j)=>Number.isInteger(n)&&q.options[n]&&(!j||q.key[j-1]<n))))return fail(400,'Проверьте текст, варианты и правильные ответы')
- lessons.push({title,body,quiz,video})
- await db('lessons',lessons)
+ const files=await disk.catalog(video)
+ lessons.push({title,body,quiz,video,files})
+ await db(key,lessons)
  }
- return res.json({rows:Object.values(await db('all')||{}),titles:lessons.map(l=>l.title)})
+ return res.json({rows:Object.values(await db('all')||{}).filter(u=>u.tg||(u.course||'vk')===(decor?'decor':'vk')).map(u=>row(u,decor)),titles:lessons.map(l=>l.title)})
  }
  if(post&&b.action==='login'){
  if(!/^[0-9a-f]{32}$/.test(b.code))return fail()
  const id='s-'+hash(b.code),s=await db(id)
  if(!s)return fail()
- if(!s.plan){
+ if(s.course==='decor'){
+ if(!s.decor){s.decor={done:0,tries:0,plan:'Декоратор',until:Date.now()+180*86400000};await db(id,s)}
+ }else if(!s.plan){
  if(!plans.includes(b.plan))return fail(400,'Сначала выберите тариф')
  s.plan=b.plan;s.start=Date.now();s.until=s.start+[90,180,365][plans.indexOf(s.plan)]*86400000
  await db(id,s)
  }
- if(s.until<Date.now())return fail(403,'Доступ истёк')
- const value=id+'.'+(Date.now()+7*86400000)
- res.setHeader('Set-Cookie','__Host-school='+value+'.'+mac(SCHOOL,value).toString('hex')+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=604800')
+ if(!active(row(s,s.course==='decor')))return fail(403,'Доступ истёк')
+ login(res,id)
  return res.json({ok:true})
  }
  if(post&&b.action==='logout'){
  res.setHeader('Set-Cookie','__Host-school=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0')
  return res.json({ok:true})
  }
- const [id,exp,sig]=(req.headers.cookie?.match(/(?:^|; )__Host-school=([^;]+)/)?.[1]||'').split('.')
- if(!(Number(exp)>Date.now())||!equal(sig,mac(SCHOOL,id+'.'+exp)))return fail(401)
- const s=await db(id)
- if(!s?.plan||!(s.until>Date.now()))return fail(401)
- if(req.query.media!==undefined)return await stream(req,res,Number(req.query.media))
- const lessons=await db('lessons'),i=Number(req.query.i??Math.min(s.done,lessons.length-1)),lesson=lessons[i]
+ const id=session(req)
+ if(!id)return fail(401)
+ const user=await db(id)
+ if(!user)return fail(401)
+ const s=row(user,decor)
+ if(!active(s))return fail(403,'Для курса нужен отдельный доступ')
+ if(req.query.media!==undefined)return decor?fail():await stream(req,res,Number(req.query.media))
+ const lessons=(await db(key))||[]
+ if(!lessons.length)return res.json({empty:true,titles:[]})
+ const i=Number(req.query.i??Math.min(s.done,lessons.length-1)),lesson=lessons[i]
  if(!Number.isInteger(i)||!lesson||i>s.done)return fail(403,'Сначала пройдите предыдущий тест')
+ if(req.query.file!==undefined){
+ const file=lesson.files?.[Number(req.query.file)]
+ if(!file)return fail(404,'Файл не найден')
+ return await disk.serve(req,res,lesson.video,file)
+ }
  let result
  if(post){
  if(!Array.isArray(b.answers))return fail(400)
@@ -101,8 +103,8 @@ module.exports=async(req,res)=>{
  result={score,pass,first:correct[0]}
  s.last=Date.now();s.tries++;s.score=score+'/'+correct.length
  if(pass&&s.done===i)s.done++
- await db(id,s)
+ await db(id,decor?{...user,decor:s}:s)
  }
- res.json({i,name:s.name,tag:id.slice(2,10),plan:s.plan,done:s.done,result,titles:lessons.map(l=>l.title),body:lesson.body,video:lesson.video,quiz:lesson.quiz.map(({title,options,key})=>({title,options,multi:key.length>1}))})
- }catch{return fail(503,'Не удалось загрузить данные. Попробуйте ещё раз.')}
+ res.json({i,name:s.name,tag:id.slice(2,10),plan:s.plan,done:s.done,result,titles:lessons.map(l=>l.title),body:lesson.body,files:lesson.files?.map(({name,type})=>({name,type})),video:lesson.files?.length?null:lesson.video,quiz:lesson.quiz.map(({title,options,key})=>({title,options,multi:key.length>1}))})
+ }catch(e){if(res.headersSent)return res.end();if(e.message==="disk")return fail(400,"Проверьте ссылку на Диск и доступ к файлам");return fail(503,'Не удалось загрузить данные. Попробуйте ещё раз.')}
 }

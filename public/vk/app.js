@@ -54,6 +54,7 @@ dlg.addEventListener('close',()=>{$('#access').value='';dlg.scrollTop=0})
 function update(){
  const t=$('#tariff').value
  const help=t==='Консультация'
+ $("#tgJoin").href="/account/?buy=vk&plan="+encodeURIComponent(t); $("#tgJoin").hidden=help
  $('.modes').hidden=help
  mode(!help)
  $('#dialogtitle').textContent=help?'Вопрос о курсе':'Запись на курс'
@@ -117,7 +118,7 @@ $('#demo').onsubmit=async function(e){
  $('#notice').textContent='Проверяем код…'
  try{
  const r=await fetch('/api/course',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',plan:document.querySelector('#tariff').value,code:document.querySelector('#access').value.trim()})})
- if(r.ok)location.assign('/learn/')
+ if(r.ok)location.assign('/account/')
  else document.querySelector('#notice').textContent=(await r.json()).error
  }catch{document.querySelector('#notice').textContent='Ошибка подключения'}
  finally{$('#pay').disabled=false}

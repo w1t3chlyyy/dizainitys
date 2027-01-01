@@ -10,11 +10,37 @@ for(const dir of ['learn/','admin/','account/']){
 }
 
 const pages = {
+  '/ai/': 'https://dizainitys-ai-design.olga13gpt.chatgpt.site',
   '/': 'https://dizainitys.olga13gpt.chatgpt.site',
   '/vk/': 'https://dizainitys-vk-course.olga13gpt.chatgpt.site',
   '/decorator/': 'https://decorator-interior-design-course.olga13gpt.chatgpt.site'
 }
 const assets={
+  "/ai/assets/Inter.woff2": "/ai/",
+  "/ai/assets/logo.png": "/ai/",
+  "/ai/assets/market.svg": "/ai/",
+  "/ai/assets/sketch.jpg": "/ai/",
+  "/ai/assets/wide.jpg": "/ai/",
+  "/ai/assets/medium.jpg": "/ai/",
+  "/ai/assets/close.jpg": "/ai/",
+  "/ai/assets/macro.jpg": "/ai/",
+  "/ai/assets/material.jpg": "/ai/",
+  "/ai/assets/blue.jpg": "/ai/",
+  "/ai/assets/light.jpg": "/ai/",
+  "/ai/assets/yard.webp": "/ai/",
+  "/ai/assets/garden.webp": "/ai/",
+  "/ai/assets/dusk.webp": "/ai/",
+  "/ai/assets/catalog.webp": "/ai/",
+  "/ai/assets/ai.webp": "/ai/",
+  "/ai/assets/poster.webp": "/ai/",
+  "/ai/assets/pack.webp": "/ai/",
+  "/ai/assets/interior.mp4": "/ai/",
+  "/ai/assets/interior-cover.webp": "/ai/",
+  "/ai/assets/landscape.mp4": "/ai/",
+  "/ai/assets/landscape-cover.webp": "/ai/",
+  "/ai/assets/graphics.mp4": "/ai/",
+  "/ai/assets/graphics-cover.webp": "/ai/",
+
   "/vk/Inter.woff2": "/vk/",
   "/vk/lora.ttf": "/vk/",
   "/vk/evening.webp": "/vk/",
@@ -61,7 +87,7 @@ async function bundle(){
   while(queue.length){
    const [path,dir]=queue.shift()
    const url=pages[dir]+'/'+path.slice(dir.length)
-   const res=await fetch(url,{signal:AbortSignal.timeout(30000)})
+   const res=await fetch(url+(url.endsWith(".mp4")?"?v=3":""),{signal:AbortSignal.timeout(30000)})
    if(!res.ok||res.headers.get('content-type')?.includes('text/html')) throw Error('Invalid resource '+path+' '+res.status)
    fs.mkdirSync(require('node:path').dirname('public'+path),{recursive:true})
    fs.writeFileSync('public'+path,Buffer.from(await res.arrayBuffer()))
@@ -70,35 +96,3 @@ async function bundle(){
  await Promise.all(Array.from({length:6}, worker))
 }
 bundle().catch(err=>{console.error(err);process.exitCode=1})
-
-async function importAI(){
- const origin='https://dizainitys-ai-design.olga13gpt.chatgpt.site'
- const seen=new Set()
- const queue=['/']
- while(queue.length){
-  await Promise.all(queue.splice(0,6).map(async path=>{
-   const res=await fetch(origin+path,{signal:AbortSignal.timeout(60000)})
-   const mime=res.headers.get('content-type')||''
-   if(!res.ok||path!=='/'&&mime.includes('text/html')){console.log('missing',path);return}
-   let data=Buffer.from(await res.arrayBuffer())
-   if(path==='/'||/\.(js|css|mjs)$/.test(path)){
-    let s=data.toString().replaceAll(origin+'/','/ai/')
-    if(path==='/'){
-     if(!/<title>[^<]*нейросети/i.test(s)) throw Error('Unexpected AI source')
-     s=s.replace(/<script>\(function\(\){function c\(\){var b=a\.conte[\s\S]*?<\/script>/g,'').replace('<head>','<head><base href="/ai/">')
-    }
-    s=s.replace(/(["'(])\/(?!\/|ai\/|api\/)([\w./-]+\.(?:js|css|png|jpe?g|webp|woff2?|ttf|mp4|webm|svg|gif|avif|mov|json))\b/gi,'$1/ai/$2')
-    for(const m of s.matchAll(/["'(\x60]([\w./%-]+\.(?:js|css|png|jpe?g|webp|woff2?|ttf|mp4|webm|svg|gif|avif|mov|json))\b/gi)){
-     const key=new URL(m[1],origin+(/\.js$/.test(path)?'/':path)).pathname.replace(/^\/ai\//,'/')
-     if(!seen.has(key)){seen.add(key);queue.push(key)}
-    }
-    data=Buffer.from(s)
-   }
-   console.log('AI file',path,data.length)
-   const target='public/ai'+(path==='/'?'/index.html':path)
-   fs.mkdirSync(require('node:path').dirname(target),{recursive:true})
-   fs.writeFileSync(target,data)
-  }))
- }
-}
-importAI().catch(err=>{console.error(err);process.exitCode=1})

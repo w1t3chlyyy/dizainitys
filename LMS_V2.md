@@ -8,3 +8,8 @@ SQL drafts in migrations-v2/ are intended only for an isolated restored database
 node --test tests/*.test.js
 VERCEL_ENV=preview node scripts/preview-build.js
 The first course fixture is synthetic; real first lesson and answers stay in private backup and existing database. Real payment requires a verified provider webhook with idempotency, server-side price checks and transactional entitlement issuance. Preview is not an LMS for paying students.
+
+## Admin preview
+Open /admin/ on the protected Vercel Preview; all state is browser-local synthetic data. Courses/modules/lessons, questions, gate settings, tariffs, student demo entitlements, levels, points ledger, rewards, review notes and analytics can be edited and exported locally. No real auth/account or payment is wired. Do not enter actual student data or private course content. Yandex preview import inspects only public metadata through a fixed provider API; the fixture works offline, real network access requires a public link, and selecting local files only records their names (no upload). The DB migrations remain drafts: a dedicated test DB is needed before server persistence. Test schema aligns with profiles/courses/modules/lessons/materials/tests/questions/tariffs/enrollments; gamification and assignments will require additional schema and role-scoped policies.
+ 
+Run node --test tests/*.test.js (includes state, import, and production safeguards). Optional browser workflow: install Playwright and Chromium in a developer environment, then run VERCEL_ENV=preview node scripts/preview-build.js and node tests/admin-browser.cjs. Set CHROMIUM_PATH to installed executable. The current execution environment lacks a working Chromium executable.

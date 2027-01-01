@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict'),{spawn}=require('node:child_process'),{chromium}=require('playwright');
+(async()=>{const server=spawn('python',['-m','http.server','8765','--bind','127.0.0.1','--directory','preview-dist'],{stdio:'ignore'});let browser;
+try{for(let i=0;i<40;i++){try{await fetch('http://127.0.0.1:8765/admin/');break}catch{await new Promise(r=>setTimeout(r,100))}}
+browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
+const page=await browser.newPage({viewport:{width:1360,height:900}});let errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:8765/admin/');await page.getByRole('heading',{name:'Обзор школы'}).waitFor();await page.screenshot({path:'/tmp/lms-admin-desktop.png'});
+await page.getByRole('button',{name:'+ Создать курс'}).click();await page.locator('dialog [name=title]').fill('Тестовый новый курс');await page.locator('#confirm').click();await page.getByRole('button',{name:'Курсы и программы',exact:false}).click();
+await page.getByText('Тестовый новый курс',{exact:true}).last().waitFor();await page.locator('.course').filter({hasText:'Тестовый новый курс'}).getByRole('button',{name:'Управлять'}).click();
+await page.getByRole('button',{name:'+ Модуль'}).click();await page.locator('dialog [name=title]').fill('Тестовый модуль');await page.locator('#confirm').click();
+await page.getByRole('button',{name:'+ Урок'}).click();await page.locator('dialog [name=title]').fill('Тестовый урок UI');await page.locator('#confirm').click();
+await page.locator('[data-block="0"] textarea').fill('Текст теста');
+await page.getByRole('button',{name:'Опубликовать в тестовой среде'}).click();await page.locator('#toast').getByText('Добавьте корректные вопросы').waitFor();
+await page.getByRole('button',{name:'+ Вопрос'}).click();await page.locator('[data-question-field=prompt]').fill('Вопрос?');await page.locator('[data-option="0"]').fill('Да');await page.locator('[data-option="1"]').fill('Нет');
+await page.getByRole('button',{name:'Тестовый импорт'}).click();await page.getByText('Добавлено: 3.',{exact:false}).waitFor();
+await page.getByRole('button',{name:'Опубликовать в тестовой среде'}).click();await page.getByText('Урок опубликован только в тесте').waitFor();await page.screenshot({path:'/tmp/lms-admin-editor.png'});
+await page.reload();await page.getByRole('button',{name:'Курсы и программы',exact:false}).click();await page.locator('.course').filter({hasText:'Тестовый новый курс'}).getByRole('button',{name:'Управлять'}).click();await page.getByText('Тестовый урок UI',{exact:true}).waitFor();await page.getByText('Опубликован',{exact:true}).waitFor();
+await page.getByRole('button',{name:'Ученики и доступы',exact:false}).click();await page.getByRole('button',{name:'Карточка'}).first().click();await page.locator('dialog [name=progress]').fill('55');await page.locator('#confirm').click();await page.getByText('55%',{exact:true}).waitFor();
+await page.getByRole('button',{name:'Тарифы и оплаты',exact:false}).click();await page.locator('.card').filter({hasText:'23 700'}).getByRole('button',{name:'Изменить'}).click();await page.locator('dialog [name=price]').fill('25000');await page.locator('#confirm').click();await page.getByText('25 000 ₽',{exact:true}).waitFor();
+await page.getByRole('button',{name:'Геймификация',exact:false}).click();await page.getByRole('button',{name:'Начислить'}).first().click();await page.locator('dialog [name=amount]').fill('50');await page.locator('#confirm').click();
+await page.getByRole('button',{name:'Магазин наград',exact:false}).click();await page.getByRole('button',{name:'Выдать ученику'}).first().click();await page.locator('#confirm').click();await page.getByText('В наличии: 4').waitFor();
+await page.getByRole('button',{name:'Аналитика',exact:false}).click();await page.getByRole('heading',{name:'Аналитика',exact:true}).waitFor();
+await page.setViewportSize({width:390,height:844});await page.screenshot({path:'/tmp/lms-admin-mobile.png'});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.getByRole('button',{name:'Меню',exact:true}).click();await page.getByRole('button',{name:'Курсы и программы',exact:false}).click();await page.getByRole('heading',{name:'Курсы и программы',exact:true}).waitFor();assert.equal(errors.length,0,errors.join('\n'));console.log('Browser workflow: 9 stages passed, mobile no horizontal overflow, no JS errors');
+}finally{await browser?.close();server.kill()}})().catch(e=>{console.error(e);process.exitCode=1});

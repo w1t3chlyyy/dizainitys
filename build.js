@@ -70,3 +70,35 @@ async function bundle(){
  await Promise.all(Array.from({length:6}, worker))
 }
 bundle().catch(err=>{console.error(err);process.exitCode=1})
+
+async function importAI(){
+ const origin='https://dizainitys-ai-design.olga13gpt.chatgpt.site'
+ const seen=new Set()
+ const queue=['/']
+ while(queue.length){
+  await Promise.all(queue.splice(0,6).map(async path=>{
+   const res=await fetch(origin+path,{signal:AbortSignal.timeout(60000)})
+   const mime=res.headers.get('content-type')||''
+   if(!res.ok||path!=='/'&&mime.includes('text/html')){console.log('missing',path);return}
+   let data=Buffer.from(await res.arrayBuffer())
+   if(path==='/'||/\.(js|css|mjs)$/.test(path)){
+    let s=data.toString().replaceAll(origin+'/','/ai/')
+    if(path==='/'){
+     if(!/<title>[^<]*нейросети/i.test(s)) throw Error('Unexpected AI source')
+     s=s.replace(/<script>\(function\(\){function c\(\){var b=a\.conte[\s\S]*?<\/script>/g,'').replace('<head>','<head><base href="/ai/">')
+    }
+    s=s.replace(/(["'(])\/(?!\/|ai\/|api\/)([\w./-]+\.(?:js|css|png|jpe?g|webp|woff2?|ttf|mp4|webm|svg|gif|avif|mov|json))\b/gi,'$1/ai/$2')
+    for(const m of s.matchAll(/["'(\x60]([\w./%-]+\.(?:js|css|png|jpe?g|webp|woff2?|ttf|mp4|webm|svg|gif|avif|mov|json))\b/gi)){
+     const key=new URL(m[1],origin+(/\.js$/.test(path)?'/':path)).pathname.replace(/^\/ai\//,'/')
+     if(!seen.has(key)){seen.add(key);queue.push(key)}
+    }
+    data=Buffer.from(s)
+   }
+   console.log('AI file',path,data.length)
+   const target='public/ai'+(path==='/'?'/index.html':path)
+   fs.mkdirSync(require('node:path').dirname(target),{recursive:true})
+   fs.writeFileSync(target,data)
+  }))
+ }
+}
+importAI().catch(err=>{console.error(err);process.exitCode=1})

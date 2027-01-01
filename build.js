@@ -119,3 +119,12 @@ for(const dir of ['','vk/','ai/','decorator/','learn/','admin/','gift/']){
  if(!html.includes('id="dz-back"'))throw Error('Missing back link '+file)
  fs.writeFileSync(file,html)
 }
+
+/* Keep native dialogs readable even when the browser uses a dark theme. */
+for(const dir of ['','vk/','ai/','decorator/']){
+ const file='public/'+dir+'index.html'
+ let html=fs.readFileSync(file,'utf8')
+ const light='<meta name="color-scheme" content="only light"><style id="dz-light-dialog">:root{color-scheme:only light}dialog{color-scheme:only light!important;background-color:#fff!important;color:#102540}dialog select,dialog textarea,dialog input:not([type=checkbox]):not([type=radio]){color-scheme:only light!important;background-color:#fff!important;color:#102540!important}dialog select option{background-color:#fff;color:#102540}</style>'
+ if(!html.includes('id="dz-light-dialog"'))html=html.replace('</head>',light+'</head>')
+ fs.writeFileSync(file,html)
+}

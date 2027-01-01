@@ -10,11 +10,37 @@ for(const dir of ['learn/','admin/','account/']){
 }
 
 const pages = {
+  '/ai/': 'https://dizainitys-ai-design.olga13gpt.chatgpt.site',
   '/': 'https://dizainitys.olga13gpt.chatgpt.site',
   '/vk/': 'https://dizainitys-vk-course.olga13gpt.chatgpt.site',
   '/decorator/': 'https://decorator-interior-design-course.olga13gpt.chatgpt.site'
 }
 const assets={
+  "/ai/assets/Inter.woff2": "/ai/",
+  "/ai/assets/logo.png": "/ai/",
+  "/ai/assets/market.svg": "/ai/",
+  "/ai/assets/sketch.jpg": "/ai/",
+  "/ai/assets/wide.jpg": "/ai/",
+  "/ai/assets/medium.jpg": "/ai/",
+  "/ai/assets/close.jpg": "/ai/",
+  "/ai/assets/macro.jpg": "/ai/",
+  "/ai/assets/material.jpg": "/ai/",
+  "/ai/assets/blue.jpg": "/ai/",
+  "/ai/assets/light.jpg": "/ai/",
+  "/ai/assets/yard.webp": "/ai/",
+  "/ai/assets/garden.webp": "/ai/",
+  "/ai/assets/dusk.webp": "/ai/",
+  "/ai/assets/catalog.webp": "/ai/",
+  "/ai/assets/ai.webp": "/ai/",
+  "/ai/assets/poster.webp": "/ai/",
+  "/ai/assets/pack.webp": "/ai/",
+  "/ai/assets/interior.mp4": "/ai/",
+  "/ai/assets/interior-cover.webp": "/ai/",
+  "/ai/assets/landscape.mp4": "/ai/",
+  "/ai/assets/landscape-cover.webp": "/ai/",
+  "/ai/assets/graphics.mp4": "/ai/",
+  "/ai/assets/graphics-cover.webp": "/ai/",
+
   "/vk/Inter.woff2": "/vk/",
   "/vk/lora.ttf": "/vk/",
   "/vk/evening.webp": "/vk/",
@@ -61,7 +87,7 @@ async function bundle(){
   while(queue.length){
    const [path,dir]=queue.shift()
    const url=pages[dir]+'/'+path.slice(dir.length)
-   const res=await fetch(url,{signal:AbortSignal.timeout(30000)})
+   const res=await fetch(url+(url.endsWith(".mp4")?"?v=3":""),{signal:AbortSignal.timeout(30000)})
    if(!res.ok||res.headers.get('content-type')?.includes('text/html')) throw Error('Invalid resource '+path+' '+res.status)
    fs.mkdirSync(require('node:path').dirname('public'+path),{recursive:true})
    fs.writeFileSync('public'+path,Buffer.from(await res.arrayBuffer()))

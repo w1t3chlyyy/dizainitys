@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head><base href="/ai/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Нейросети для дизайнеров — онлайн-курс DIZAINITYS</title>
+  <meta name="description" content="Научитесь создавать визуализации интерьеров и садов, рекламные образы и упаковку с помощью ИИ. Сравните исходники и результаты и выберите свой проект для портфолио.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:image" content="/ai/assets/wide.jpg">
+  <meta property="og:title" content="Нейросети для дизайнеров · DIZAINITYS">
+  <link rel="preload" href="assets/Inter.woff2" as="font" crossorigin type="font/woff2">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=3" defer></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="spark" viewBox="0 0 26 26"><path d="M10.5 4C11.8 11 13 12.3 19 13.5c-6 1.2-7.2 2.6-8.5 9.5C9.2 16.1 8 14.7 2 13.5 8 12.3 9.2 11 10.5 4ZM20 1.5v7m-3.5-3.5h7M21 17v6m-3-3h6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.4 4.85a1.74 1.74 0 0 1 2.65-1.49l11.04 7.16c1.1.7 1.1 2.26 0 2.96L9.05 20.64a1.74 1.74 0 0 1-2.65-1.49Z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M4 17a9.5 9.5 0 1 1 3 3l-5 1.5Z"/><path d="M8 10h8m-8 4h4"/></symbol>
+  </defs>
+</svg>
+<header>
+ <div class="wrap header-row">
+  <a class="logo" href="/" aria-label="Главная страница DIZAINITYS"><img src="assets/logo.png" width="390" height="122" alt="DIZAINITYS — центр дизайна и IT-технологий"></a>
+  <nav id="menu" aria-label="Разделы курса"><a href="#about">О курсе</a><a href="#work">Примеры</a><a href="#motion">Видео</a><a href="#program">Программа</a><a href="#prices">Тарифы</a><a href="#faq">Вопросы</a></nav>
+  <a class="btn compact" href="#prices">Записаться<span>&nbsp;на курс</span></a>
+  <button class="menu-toggle" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg class="icon" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+ </div>
+</header>
+<main>
+ <section class="hero" id="about" aria-labelledby="title">
+  <div class="wrap intro">
+   <div class="intro-text">
+    <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Онлайн-курс <i></i> 1 месяц</div>
+    <h1 id="title">Нейросети<br><span>для <span>дизайнеров<svg viewBox="0 0 440 19" preserveAspectRatio="none" aria-hidden="true"><path fill="#13ba7d" d="M2 14Q177 -10 437 10Q443 13 429 14Q213 4 5 19Q0 19 2 14Z"/></svg></span></span></h1>
+    <p>Превратите эскиз комнаты в&nbsp;реалистичный интерьер, пустой участок&nbsp;— в&nbsp;цветущий сад, а&nbsp;фото товара&nbsp;— в&nbsp;рекламу бренда.</p>
+   </div>
+   <div class="showcase">
+    <div class="split" role="group" aria-label="Сравните исходник и результат с ИИ">
+      <div class="layers">
+        <img class="after" src="assets/wide.jpg" alt="Солнечная гостиная с терракотовым диваном" fetchpriority="high" width="1400" height="1050">
+        <img class="before" src="assets/sketch.jpg" alt="Карандашный эскиз гостиной" fetchpriority="high" width="1400" height="1050">
+      </div>
+      <div class="line" aria-hidden="true"><span><svg class="icon" viewBox="0 0 28 24"><path d="m10 6-6 6 6 6m8-12 6 6-6 6"/></svg></span></div>
+      <input type="range" min="0" max="100" value="39" aria-label="Переместите ползунок для сравнения">
+      <button class="edge left" data-pos="100">Было</button>
+      <button class="edge right" data-pos="0"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Стало с ИИ</button>
+      <button class="watch" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>Видеотур</span></button>
+      <button class="expand circle" aria-label="Увеличить сравнение"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+    </div>
+    <div class="directions" role="group" aria-label="Выберите направление">
+     <button aria-pressed="true" data-field="interior"><img src="assets/wide.jpg" alt="">Интерьер</button>
+     <button aria-pressed="false" data-field="landscape"><img src="assets/garden.webp" alt="">Ландшафт</button>
+     <button aria-pressed="false" data-field="graphics"><img src="assets/ai.webp" alt="">Графика</button>
+    </div>
+   </div>
+   <div class="intro-bottom">
+    <div class="actions"><a class="btn" href="#prices">Выбрать тариф</a><a class="btn outline" href="#program">Программа<span>&nbsp;курса</span></a></div>
+    <a class="early" data-promo href="#prices"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span>Цена от <b>9 900 ₽</b> до 31 января</span><time class="mini-timer"></time></a>
+   </div>
+  </div>
+ </section>
+ <section class="wrap block examples" id="work" aria-labelledby="projects">
+  <h2 id="projects">Что вы создадите на курсе</h2>
+  <p class="lead">Выбирайте варианты под фото. Рассмотрите фактуры в гостиной, зажгите огни в саду или примерьте фирменный стиль на упаковку.</p>
+  <div class="show-grid" id="projects-list"></div>
+ </section>
+ <section id="motion" aria-labelledby="motion-heading">
+  <div class="wrap block">
+   <h2 id="motion-heading">Оживите свои идеи</h2>
+   <p class="lead">Посмотрите, как движение камеры меняет ощущение пространства, а один всплеск превращает фото в рекламу.</p>
+   <div class="show-grid" id="films"></div>
+   <div class="invitation">
+    <div><h3>Хотите так же?</h3><p>На курсе вы создадите серию изображений и короткое видео для своего проекта.</p></div>
+    <a class="btn" href="#prices">Хочу научиться</a>
+   </div>
+  </div>
+ </section>
+ <section class="tint" id="program" aria-labelledby="syllabus">
+  <div class="wrap block">
+   <h2 id="syllabus">Чему вы научитесь</h2>
+   <p class="lead">Восемь модулей для дизайнеров интерьера, ландшафта и графики. Каждый приём вы попробуете на своём проекте.</p>
+   <div class="study">
+    <div class="summary">
+      <img src="assets/material.jpg" width="1400" height="1050" loading="lazy" alt="Альбом материалов гостиной с образцами камня, дерева, бархата и букле">
+      <dl>
+       <div><dt>1 месяц</dt><dd>около 6 часов в неделю</dd></div>
+       <div><dt>8 модулей</dt><dd>уроки и задания</dd></div>
+       <div><dt>24 часа</dt><dd>10 часов видео и 14 практики</dd></div>
+       <div><dt>1 проект</dt><dd>для вашего портфолио</dd></div>
+      </dl>
+    </div>
+    <div class="topics">
+      <details name="module" open><summary>Разбирать задачу клиента с ИИ</summary><p>Настроите ИИ-помощника, чтобы подготовить вопросы для первой встречи. Из ответов соберёте бриф и отметите, что в проекте можно менять, а что важно сохранить.</p></details>
+      <details name="module"><summary>Собирать референсы и палитру</summary><p>Разберёте, что именно вам нравится в примерах — свет, сочетание оттенков или композиция. Соберёте доску настроения и сможете объяснить клиенту свой выбор.</p></details>
+      <details name="module"><summary>Создавать серию в одном стиле</summary><p>Научитесь формулировать запросы и работать с эскизами и фотографиями. Сделаете несколько вариантов по одному заданию и сохраните узнаваемые детали от кадра к кадру.</p></details>
+      <details name="module"><summary>Менять свет, цвет и детали</summary><p>Замените фон или материал, настроите дневной и вечерний свет. Научитесь исправлять отдельные фрагменты и проверять пропорции, тени и перспективу.</p></details>
+      <details name="module"><summary>Визуализировать проект по своему направлению</summary><p>Выберите задачу для практики.<br><b>Интерьер.</b> Покажете комнату целиком, приблизите детали и составите коллаж материалов.<br><b>Ландшафт.</b> Разместите посадки, проложите дорожку и покажете зону отдыха днём и вечером.<br><b>Графика и брендинг.</b> Создадите рекламный образ товара и перенесёте фирменный стиль на обложку и упаковку.</p></details>
+      <details name="module"><summary>Превращать изображение в видео</summary><p>Зададите движение камеры или предмета и выберете темп. Создадите видеотур по комнате, прогулку по саду или анимацию товара. Проверите, сохраняются ли форма предметов и детали при движении.</p></details>
+      <details name="module"><summary>Представлять идею заказчику</summary><p>Соберёте исходник, варианты, крупные планы и видео в презентацию. Покажете, как каждое решение отвечает задаче клиента, и подготовите вопросы для согласования.</p></details>
+      <details name="module"><summary>Оформлять портфолио и продвигать услуги</summary><p>Оформите проект для портфолио, выберете обложку и напишете короткий текст для публикации. Разберёте, как предложить клиенту дополнительные ракурсы или видео и учесть их в стоимости работы.</p></details>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="prices" class="wrap block" aria-labelledby="rates">
+   <div class="price-head">
+    <div><h2 id="rates">Выберите тариф</h2>
+      <p class="lead" data-promo>Предзапись до <strong>31 января 2027 года</strong> включительно. Выгода до&nbsp;10&nbsp;000&nbsp;₽.</p>
+      <p class="lead" id="regular" hidden>Уточните у администратора даты нового набора.</p>
+    </div>
+    <div class="deal" data-promo>
+      <span>До конца предложения</span>
+      <div class="timer" role="timer" aria-label="До 1 февраля 2027 года по Москве">
+        <div><b>00</b>дней</div><div><b>00</b>часов</div><div><b>00</b>минут</div><div><b>00</b>секунд</div>
+      </div>
+    </div>
+   </div>
+   <div id="plans"></div>
+   <p class="note">Программа, сроки доступа и состав тарифов предварительные. Подробности и дату старта подтвердит администратор при записи.</p>
+ </section>
+ <section class="wrap block faq" id="faq" aria-labelledby="questions">
+   <div><h2 id="questions">Вопросы о курсе</h2><button class="textlink" data-inquiry="question"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Задать свой вопрос</button></div>
+   <div>
+    <details><summary>Можно начать без опыта работы с нейросетями?</summary><p>Да. Сначала разберёте, как поставить задачу и оценить первый результат. Для практики подойдёт ваш эскиз, фотография участка или снимок товара.</p></details>
+      <details><summary>Какие навыки пригодятся в любом направлении?</summary><p>Вы научитесь переводить пожелания клиента в понятное задание, подбирать референсы, создавать серию в одном стиле и вносить точечные правки. Эти приёмы пригодятся и при смене цвета дивана, и при подборе растений или фона для рекламы.</p></details>
+      <details><summary>Какой проект я смогу показать в портфолио?</summary><p>Вы выберете один проект. Это может быть интерьер с подборкой материалов, сад с разными сценариями освещения или рекламная серия с упаковкой. Для презентации у вас будут исходник, готовые изображения и короткий ролик.</p></details>
+      <details><summary>Какое видео я научусь делать?</summary><p>Вы зададите камере маршрут по комнате или саду либо оживите предмет для рекламы. Результат — короткое видео, которое можно добавить в презентацию или опубликовать в соцсетях. В видеотуре зритель движется по заранее выбранному маршруту.</p></details>
+      <details><summary>Будут ли готовые промпты?</summary><p>Да, библиотека промптов входит во все тарифы и открывается во время обучения. Вы разберёте, как менять запрос под свой материал, стиль и задачу клиента.</p></details>
+      <details><summary>Сколько времени займёт обучение?</summary><p>Курс рассчитан на месяц. Планируйте около шести часов в неделю на видеоуроки и работу над проектом. Срок доступа к материалам зависит от тарифа.</p></details>
+      <details><summary>Можно ли показывать результат клиенту?</summary><p>Да, как визуальную концепцию. Сначала проверьте результат по исходным материалам. Для реализации отдельно уточните размеры и материалы, условия для растений или технические требования к печати.</p></details>
+      <details><summary>Как записаться на курс?</summary><p>Выберите тариф, скопируйте подготовленное сообщение и отправьте его в сообщество DIZAIN<span style="color:#00865e">IT</span>YS ВКонтакте. Администратор подтвердит условия, дату старта и способ оплаты.</p></details>
+   </div>
+ </section>
+ <section class="end"><div class="wrap">
+  <div><h2>С чего начнётся ваш проект?</h2><p>Расскажите, что вы хотите создать. Поможем выбрать направление и тариф.</p></div>
+  <button class="btn" data-inquiry="help">Подобрать тариф</button>
+ </div></section>
+</main>
+<footer class="wrap">
+ <a href="#top" class="logo" aria-label="В начало"><img src="assets/logo.png" alt="DIZAINITYS" width="390" height="122"></a>
+ <a href="/#courses">Все курсы DIZAIN<span style="color:#00865e">IT</span>YS</a>
+ <a href="https://vk.ru/dizainitys" target="_blank" rel="noopener">Сообщество ВКонтакте</a>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+ <div class="row"><h3 id="viewer-title">Просмотр проекта</h3><button class="circle dismiss" aria-label="Закрыть просмотр"><svg class="icon"><use href="#close"/></svg></button></div>
+ <div id="detail"></div>
+ <div class="switch" id="views" role="group" aria-label="Варианты проекта"></div>
+</dialog>
+<dialog id="cinema" aria-labelledby="film-title">
+ <div class="row"><h3 id="film-title"></h3><button class="circle dismiss" aria-label="Закрыть видео"><svg class="icon"><use href="#close"/></svg></button></div>
+ <video muted playsinline controls loop preload="none" aria-describedby="film-alt"></video>
+ <p id="film-alt"></p>
+ <div class="switch" id="film-select" role="group" aria-label="Выберите видео"></div>
+</dialog>
+<dialog id="contact" aria-labelledby="contact-title">
+ <div class="row"><h3 id="contact-title">Предзапись</h3><button class="circle dismiss" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button></div>
+ <p>Скопируйте сообщение и отправьте его в сообщество DIZAIN<span style="color:#00865e">IT</span>YS ВКонтакте. Администратор подтвердит условия и дату старта.</p>
+ <label for="message">Ваше сообщение</label>
+ <textarea id="message" rows="5"></textarea>
+ <button class="btn outline" id="copy">Скопировать сообщение</button>
+ <a class="btn" target="_blank" href="https://vk.ru/dizainitys" rel="noopener">Открыть сообщество ВК</a>
+ <p id="copied" role="status"></p>
+</dialog>
+</body>
+</html>

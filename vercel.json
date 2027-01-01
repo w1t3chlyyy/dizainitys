@@ -18,16 +18,6 @@
   ],
   "redirects": [
     {
-      "source": "/ai/",
-      "destination": "https://dizainitys-ai-design.olga13gpt.chatgpt.site/",
-      "permanent": false
-    },
-    {
-      "source": "/ai/:path*",
-      "destination": "https://dizainitys-ai-design.olga13gpt.chatgpt.site/",
-      "permanent": false
-    },
-    {
       "source": "/gift/",
       "destination": "https://dizainitys-design-start-box-hustlify.vercel.app/",
       "permanent": false

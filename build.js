@@ -24,18 +24,19 @@ async function importPage([route, origin]) {
   if (!/дизайн|dizainitys|декоратор|продвижение/i.test(title))
     throw Error('Unexpected page at '+route)
   if (/<base\b/i.test(html)) throw Error('Check base URL for '+route)
-  html = html.replace(/(?:src|poster|href)=["']([^"']+)["']/gi,(attr,url)=>{
-    if (/^(#|data:|mailto:|tel:|javascript:)/i.test(url)) return attr
-    const u = new URL(url, origin)
-    if (/^href/i.test(attr) && u.pathname === '/') {
-      for(const [dest,site] of Object.entries(pages))
-        if(site===u.origin) return attr.replace(url,dest+u.search+u.hash)
-    }
-    return u.origin===origin ? attr.replace(url,u.href) : attr
-  }).replace(/url\((['"]?)(?!data:|#|https?:|\/\/)([^'")]+)\1\)/gi,(_,q,path)=>'url("'+new URL(path,origin).href+'")')
-  const links = Object.fromEntries(Object.entries(pages).map(([path,url])=>[url,path]))
-  const nav = '<script>document.addEventListener("click",function(e){const a=e.target.closest("a[href]");if(!a)return;const u=new URL(a.href),path='+JSON.stringify(links)+'[u.origin];if(path&&u.pathname==="/")a.href=path+u.search+u.hash},true)</script>'
-  fs.mkdirSync('public'+route,{recursive:true})
-  fs.writeFileSync('public'+route+'index.html',html.replace(/<\/body>/i,nav+'</body>'))
+
+  const dir='public'+route
+  fs.mkdirSync(dir,{recursive:true})
+  const refs=[...html.matchAll(/(?:src|href|poster)="([^"]+)"/g)].map(m=>m[1])
+  for(const ref of new Set(refs)){
+    const u=new URL(ref,origin)
+    if(u.origin!==origin||!/\.(js|css|woff2|png|webp|svg|jpe?g|mp4|gif)$/i.test(u.pathname)) continue
+    const file=dir+u.pathname.slice(1)
+    const response=await fetch(u)
+    if(!response.ok) {console.log('missing',file);continue}
+    fs.mkdirSync(require('path').dirname(file),{recursive:true})
+    fs.writeFileSync(file,Buffer.from(await response.arrayBuffer()))
+  }
+  fs.writeFileSync(dir+'index.html',html)
 }
 Promise.all(Object.entries(pages).map(importPage)).catch(err=>{console.error(err);process.exitCode=1})

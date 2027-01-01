@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),panel=$('#panel'),notice=$('#notice'),tg=window.Telegram?.WebApp
-const names=['ПРОдвижение в ВК','Декоратор Интерьера'],plans=['Базовый','Стандарт','Премиум'],prices=['23 700','44 700','65 700']
+const names=['ПРОдвижение в ВК','Декоратор Интерьера'],plans=['Базовый','Стандарт','Премиум'],prices=['23 700','50 700','80 700']
 const params=new URLSearchParams(location.search)
 tg?.ready();tg?.expand()
 async function call(body,url='/api/account'){
@@ -39,10 +39,9 @@ function render(u){
 function checkout(i,u){
  $('h1').textContent='Оплата курса'
  $('#back').href='/account/';$('#profile').hidden=true
- panel.innerHTML='<section class="box"><h2>'+names[i]+'</h2>'+(i?'<p>Уроки готовятся к публикации. Сейчас можно проверить доступ к кабинету курса. Стоимость пока не объявлена.</p>':'<label>Тариф<select>'+plans.map(p=>'<option>'+p+'</option>').join('')+'</select></label><div class="line">За три месяца <b></b></div>')+'<p>Демонстрационная оплата. Деньги не списываются.</p><button id="buy">Имитировать успешную оплату</button><a class="action quiet" href="/account/">Вернуться в кабинет</a></section>'
+ panel.innerHTML='<section class="box"><h2>'+names[i]+'</h2>'+(i?'<p>Уроки готовятся к публикации. Сейчас можно проверить доступ к кабинету курса. Стоимость пока не объявлена.</p>':'<label>Тариф<select>'+plans.map(p=>'<option>'+p+'</option>').join('')+'</select></label><div class="line">За три месяца <b></b></div>')+'<p>Оплата пока отключена.</p><button id="buy" disabled>Оплата недоступна</button><a class="action quiet" href="/account/">Вернуться в кабинет</a></section>'
  const select=$('select')
  if(select){select.selectedIndex=Math.max(0,plans.indexOf(params.get('plan')));select.onchange=()=>$('.line b').textContent=prices[select.selectedIndex]+' ₽';select.onchange()}
- $('#buy').onclick=async e=>{e.target.disabled=true;try{const result=await call({action:'buy',demo:true,course:u.courses[i].key,plan:i?'Декоратор':select.value});$('h1').textContent='Личный кабинет';$('#back').href='/';render(result);$('.intro span').textContent='Доступ к курсу «'+names[i]+'» открыт'}catch(err){fail(err);e.target.disabled=false}}
 }
 async function boot(){
  try{render(await call(tg?.initData&&!params.has('logout')?{action:'mini',init:tg.initData}:null))}

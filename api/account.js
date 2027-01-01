@@ -12,7 +12,7 @@ async function avatar(id,res){
  res.setHeader('Content-Type','image/jpeg')
  res.end(Buffer.from(await r.arrayBuffer()))
 }
-module.exports=async(req,res)=>{
+const legacyHandler=async(req,res)=>{
  res.setHeader('Cache-Control','private,no-store')
  const fail=(error='Войдите через Telegram',status=401)=>res.status(status).json({error})
  try{
@@ -43,20 +43,12 @@ module.exports=async(req,res)=>{
  const u=await db(id)
  if(!u)return fail()
  if(req.query.photo)return u.tg?await avatar(u.tg,res):res.status(404).end()
- if(b.action==='buy'){
- if(!u.tg)return fail('Для покупки войдите через Telegram')
- const dec=b.course==='decor',plans=dec?['Декоратор']:['Базовый','Стандарт','Премиум'],n=plans.indexOf(b.plan)
- if(!['vk','decor'].includes(b.course)||n<0||b.demo!==true)return fail('Уточните тариф',400)
- const current=row(u,dec)
- if(!active(current)){
- const purchase={plan:b.plan,start:Date.now(),until:Date.now()+(dec?180:[90,180,365][n])*86400000,demo:true}
- if(dec)u.decor={done:0,tries:0,...u.decor,...purchase}
- else Object.assign(u,purchase)
- await db(id,u)
- }
- }
+ if(b.action==='buy')return fail('Оплата недоступна до подтверждения платёжного провайдера',403)
  return res.json({name:u.name,photo:!!u.tg,owner:!!u.tg&&u.tg===ADMIN_ID,telegram:!!u.tg,courses:['vk','decor'].map((key,i)=>{
  const s=row(u,i===1);return {key,open:active(s),done:s.done,plan:s.plan,until:s.until}
  })})
  }catch{return fail('Сервис временно недоступен. Повторите попытку.',503)}
 }
+
+// All legacy routes are intentionally fail-closed on lms-v2.
+module.exports=require('../lib/preview-guard').denyLegacy

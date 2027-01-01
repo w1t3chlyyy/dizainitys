@@ -29,7 +29,7 @@ async function stream(req,res,i){
 }
 const plans=['Базовый','Стандарт','Премиум']
 const valid=s=>typeof s==='string'&&s.trim()&&s.length<30000
-module.exports=async(req,res)=>{
+const legacyHandler=async(req,res)=>{
  res.setHeader('Cache-Control','private,no-store')
  res.setHeader('Cross-Origin-Resource-Policy','same-origin')
  const fail=(status=403,error='Проверьте код доступа')=>res.status(status).json({error})
@@ -111,3 +111,6 @@ module.exports=async(req,res)=>{
  res.json({i,name:s.name,tag:id.slice(2,10),plan:s.plan,done:s.done,result,titles:lessons.map(l=>l.title),body:lesson.body,files:materials.map(({name,type})=>({name,type})),video:lesson.files?.length?null:lesson.video,quiz:lesson.quiz.map(({title,options,key})=>({title,options,multi:key.length>1}))})
  }catch(e){if(res.headersSent)return res.end();if(e.message==="disk")return fail(400,"Проверьте ссылку на Диск и доступ к файлам");return fail(503,'Не удалось загрузить данные. Попробуйте ещё раз.')}
 }
+
+// All legacy routes are intentionally fail-closed on lms-v2.
+module.exports=require('../lib/preview-guard').denyLegacy

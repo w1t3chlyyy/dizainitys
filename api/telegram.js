@@ -131,7 +131,7 @@ async function chat(update){
  }
  return reply(home.text.replace('ПРОдвижение в ВК',course),menu)
 }
-module.exports = async (req,res) => {
+const legacyHandler = async (req,res) => {
   res.setHeader('Cache-Control','no-store')
   if(req.method !== 'POST' || !SCHOOL || !token || !owner) return res.status(403).end()
   try {
@@ -153,3 +153,6 @@ module.exports = async (req,res) => {
     return res.json({ok:true})
   } catch(e) { return res.status(502).json({error:/^[a-zA-Z]+ \d+$/.test(e.message)?e.message:'Telegram unavailable'}) }
 }
+
+// All legacy routes are intentionally fail-closed on lms-v2.
+module.exports=require('../lib/preview-guard').denyLegacy

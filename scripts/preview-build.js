@@ -1,0 +1,8 @@
+const fs=require('node:fs')
+const path=require('node:path')
+if(process.env.VERCEL_ENV==='production'||process.env.VERCEL_TARGET_ENV==='production') throw Error('lms-v2 must never build for production')
+const dir=path.resolve('preview-dist')
+fs.mkdirSync(dir,{recursive:true})
+fs.copyFileSync('public/lms-v2/index.html',path.join(dir,'index.html'))
+fs.mkdirSync(path.join(dir,'lms-v2'),{recursive:true})
+fs.copyFileSync('public/lms-v2/index.html',path.join(dir,'lms-v2','index.html'))

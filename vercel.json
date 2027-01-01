@@ -1,1 +1,31 @@
-{"buildCommand":"node build.js","outputDirectory":"public","headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"no-referrer"}]}]}
+{
+  "buildCommand": "node build.js",
+  "outputDirectory": "public",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/ai/:path*",
+      "destination": "https://dizainitys-ai-design.olga13gpt.chatgpt.site/",
+      "permanent": false
+    },
+    {
+      "source": "/gift/:path*",
+      "destination": "https://dizainitys-design-start-box-hustlify.vercel.app/",
+      "permanent": false
+    }
+  ]
+}

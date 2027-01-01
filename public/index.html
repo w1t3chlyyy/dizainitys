@@ -1,109 +1,379 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="only light"><link rel="icon" type="image/png" href="/favicon.png?v=a710277d3caa"><title>DIZAINITYS — школа дизайна и продвижения</title>
-<meta name="description" content="Курсы Центра дизайна и IT-технологий DIZAINITYS. Научитесь продвигать свой бизнес ВКонтакте или попробуйте себя в декорировании интерьера.">
+<title>DIZAINITYS — Центр дизайна и IT-технологий</title>
+<meta name="description" content="Курсы дизайна интерьера, ландшафтного и графического дизайна, 3D-визуализации, нейросетей и продвижения ВКонтакте. Дизайн-проекты, комплектация, разработка сайтов и внедрение ИИ-сотрудников под ключ в DIZAINITYS.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="vk/Inter.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="home.css?v=1d8992f28f97">
-<script defer src="home.js?v=e941f8ff5ccb"></script>
+<link rel="stylesheet" href="home.css?v=9">
+<script defer src="home.js?v=9"></script>
 </head>
 <body id="top">
 <header>
 <div class="wrap header-row">
-<a href="#top" class="logo"><img src="vk/logo.png?v=f92e8c32e679" alt="DIZAINITYS — Центр дизайна и IT-технологий" width="390" height="122"></a>
-<nav id="menu" aria-label="Главное меню"><a href="#courses">Курсы</a><a href="#practice">Практика</a><a href="#school">О школе</a><a href="#contacts">Контакты</a><a href="/account/">Личный кабинет</a></nav>
+<a href="#top" class="logo"><img src="vk/logo.png" alt="DIZAINITYS — Центр дизайна и IT-технологий" width="390" height="122"></a>
+<nav id="menu" aria-label="Главное меню">
+<a href="#school">О центре</a>
+<a href="#courses">Курсы</a>
+<a href="#design-studio">Студия дизайна</a>
+<a href="#development-studio">Студия разработки</a>
+<a href="#offers" class="offers-nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.3" y="8" width="19.4" height="4.5" rx="1.2"/><path d="M4 12.5v7.3c0 1 .6 1.6 1.6 1.6h12.8c1 0 1.6-.6 1.6-1.6v-7.3M12 8v13.4M12 8c-4.5 0-7.2-1-7.2-3.1a2.6 2.6 0 0 1 4.6-1.7C10.7 4.6 12 8 12 8Zm0 0c4.5 0 7.2-1 7.2-3.1a2.6 2.6 0 0 0-4.6-1.7C13.3 4.6 12 8 12 8Z"/></svg>Акции</a>
+<a href="#contacts">Контакты</a>
+</nav>
 <button type="button" class="btn compact" data-inquiry="help">Подобрать курс</button>
 <button type="button" aria-label="Меню" class="menu-toggle" aria-expanded="false" aria-controls="menu"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div>
 </header>
 <main>
-<section class="hero">
+<section class="hero" data-role="learn" aria-label="Направления центра">
 <div class="wrap intro">
 <div class="intro-text">
-<div class="eyebrow"><svg width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M1 9 14 3 27 9 14 15Z M6 12v7Q14 25 22 19v-7M26 9v9"/></svg> Онлайн-школа DIZAINITYS</div>
-<h1>Школа дизайна<br>и <span>продвижения<svg viewBox="0 0 440 18" preserveAspectRatio="none" aria-hidden="true"><path fill="#17bd80" d="M1 12Q182 -10 437 11Q440 15 429 15Q209 2 6 18Z"/></svg></span></h1>
-<p>Создавайте интерьеры, в&nbsp;которых хочется жить, и&nbsp;рекламу, которой хочется поделиться.</p>
-<div class="actions"><a class="btn" href="#courses">Выбрать курс</a><a class="btn outline" href="#practice">Попробовать на практике</a></div>
+<div class="eyebrow"><svg aria-hidden="true" width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M1 9 14 3 27 9 14 15Z M6 12v7Q14 25 22 19v-7M26 9v9"/></svg> <span class="wordmark">DIZAIN<span>IT</span>YS</span></div>
+<h1>Центр дизайна<br>и <span><b class="accent">IT</b>-технологий<svg viewBox="0 0 440 18" preserveAspectRatio="none" aria-hidden="true"><path fill="#17bd80" d="M1 12Q182 -10 437 11Q440 15 429 15Q209 2 6 18Z"/></svg></span></h1>
+<div class="role-tabs" role="group" aria-label="Выберите направление центра">
+  <button type="button" aria-pressed="true" data-role="learn" aria-controls="learn-copy">Курсы</button>
+  <button type="button" aria-pressed="false" data-role="design" aria-controls="design-copy">Студия дизайна</button>
+  <button type="button" aria-pressed="false" data-role="develop" aria-controls="develop-copy">Студия разработки</button>
 </div>
-<div class="hero-art">
+<div class="role-content" aria-live="polite" aria-atomic="true">
+  <div class="role-copy" id="learn-copy">
+    <p>Освойте дизайн и&nbsp;продвижение на&nbsp;практике. Или закажите у&nbsp;нас <strong>проект под&nbsp;ключ.</strong></p>
+    <div class="actions"><a class="btn" href="#courses">Выбрать курс</a><a class="btn outline" href="#studios">Заказать проект</a></div>
+  </div>
+  <div class="role-copy" id="design-copy" hidden>
+    <p>Создадим интерьер для вас. Продумаем планировку, подберём отделку и&nbsp;мебель, возьмём на&nbsp;себя <strong>комплектацию.</strong></p>
+    <div class="actions"><a class="btn" href="#design-studio">Заказать дизайн-проект</a></div>
+  </div>
+  <div class="role-copy" id="develop-copy" hidden>
+    <p>Разработаем и&nbsp;продвинем ваш сайт. Внедрим <strong>ИИ-сотрудников</strong>, которые ответят клиентам и&nbsp;примут заявки.</p>
+    <div class="actions"><a class="btn" href="#development-studio">Обсудить разработку</a></div>
+  </div>
+</div>
+</div>
+<button type="button" class="hero-art" aria-label="Сменить образ котика. Сейчас — преподаватель" title="Сменить образ котика">
 <svg class="orbit" viewBox="0 0 740 575" fill="none" aria-hidden="true">
 <ellipse cx="365" cy="305" rx="350" ry="200" stroke="white" stroke-width="2.5" transform="rotate(-18 365 305)"/>
 <ellipse cx="372" cy="305" rx="345" ry="176" stroke="white" stroke-width="2.5" opacity=".7" transform="rotate(22 372 305)"/>
 <path d="M221 104l-28-26M211 129l-39-5M248 90l-10-31" stroke="#0ab17a" stroke-width="8" stroke-linecap="round"/>
 <path fill="#fff" d="M102 202q3 24 23 27-20 3-23 27-3-24-23-27 20-3 23-27M469 63q2 18 17 20-15 1-17 20-2-19-17-20 15-2 17-20"/>
 </svg>
-<img src="school.webp" alt="Кот в зелёном кресле выбирает палитру для проекта" width="1402" height="1122" fetchpriority="high">
-</div></div>
-</section>
-<section id="courses" class="wrap block">
-<h2>Курсы школы</h2>
-<div class="cards">
-<article class="course">
-<div class="course-pic cabin"><img src="vk/evening.webp" width="1672" height="941" alt="Учебное объявление об отдыхе в зимнем доме"><div class="poster">Давай сбежим<br><em>на выходные?</em></div></div>
-<div class="inset">
-<div class="meta"><span>Онлайн-курс</span> <i></i> 3 месяца</div>
-<h3>ПРОдвижение в ВК</h3>
-<p>Оформите сообщество, создадите контент с ИИ и настроите рекламу для своего бизнеса. Научитесь считать стоимость заявки и управлять бюджетом.</p>
-<div class="bottom"><b>От 7 900 ₽ в месяц</b><a href="vk/" class="btn compact">Смотреть курс</a></div>
-</div>
-</article>
-<article class="course" id="decor">
-<div class="course-pic decor"><img src="clay.webp" width="1254" height="1254" alt="Терракотовое кресло, столик и картина в оформленной гостиной"></div>
-<div class="inset">
-<div class="meta"><span>Анонс курса</span> <i></i> Дизайн</div>
-<h3>Декоратор Интерьера</h3>
-<p>Научитесь менять настроение комнаты с помощью цвета, света и текстиля. Подберёте мебель, искусство и декор для своего проекта.</p>
-<div class="bottom"><b>Скоро в школе</b><a class="btn compact outline" href="/account/?buy=decor">В кабинет</a></div>
-</div>
-</article>
+<img class="mascot shown" src="images/teacher.webp" alt="Кот-преподаватель в охристом кресле с книгой и карандашом" width="1402" height="1122" fetchpriority="high">
+<img class="mascot" src="school.webp" alt="Кот-дизайнер в зелёном кресле с палитрой" width="1402" height="1122" aria-hidden="true" fetchpriority="low">
+<img class="mascot" src="images/developer.webp" alt="Кот-разработчик в синем кресле с ноутбуком и наушниками" width="1402" height="1122" aria-hidden="true" fetchpriority="low">
+</button>
 </div>
 </section>
-<section class="pale" id="practice"><div class="wrap block">
+<section id="school" class="wrap school" aria-labelledby="school-title">
+  <details>
+    <summary aria-labelledby="school-toggle">
+      <h2 id="school-title">Учим тому, что <span>сами делаем</span> <em>с&nbsp;любовью<svg viewBox="0 0 47 40" width="47" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 35C15 29 -1 15 5 8C9 3 18 8 22 16C25 6 33 0 39 4C48 10 34 26 20 37"/></svg></em></h2>
+      <span class="school-toggle" id="school-toggle">
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10h12"/><path d="M10 4v12"/></svg>
+        <span class="read-more">Подробнее о центре</span><span class="read-less">Свернуть</span>
+      </span>
+    </summary>
+    <div class="about-copy">
+      <div>
+        <p>В&nbsp;школе <span class="wordmark">DIZAIN<span>IT</span>YS</span> преподают <strong>практикующие дизайнеры и&nbsp;программисты.</strong> Хотите освоить новую профессию? Попробуйте <a href="#interiors">дизайн интерьера</a>, <a href="#garden">ландшафтный дизайн</a> или <a href="#graphics">графический дизайн</a>. <a href="#courses">Выберите курс ниже.</a></p>
+      </div>
+      <div>
+        <p><a href="#design-studio">Студия дизайна</a> разработает проект и&nbsp;возьмёт на&nbsp;себя комплектацию интерьера. <a href="#development-studio">Студия разработки</a> создаст и&nbsp;продвинет сайт, настроит рекламу, внедрит чат-ботов и&nbsp;ИИ-сотрудников.</p>
+      </div>
+    </div>
+    <div class="school-benefits">
+      <div class="benefit">
+        <h3><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M13 23H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4M9 9h8m-8 5h3"/><circle cx="20" cy="16" r="5"/><path d="m17 20-1 6 4-2 4 2-1-6"/></svg>Образовательная лицензия</h3>
+        <p>После успешной итоговой аттестации вы получите диплом. На&nbsp;курсе <a href="/decorator/">«Декоратор интерьера»</a> для этого нужно пройти базовую программу и&nbsp;все четыре специализации.</p>
+        <a id="degree-link" class="textlink" href="#courses">Программы с дипломом</a>
+      </div>
+      <div class="benefit">
+        <h3><svg aria-hidden="true" viewBox="0 0 28 28"><rect x="3" y="3" width="22" height="22" rx="6"/><path d="M9 19 19 9"/><circle cx="10" cy="10" r="1.7"/><circle cx="18" cy="18" r="1.7"/></svg>Налоговый вычет за&nbsp;обучение</h3>
+        <p>Если у&nbsp;вас есть право на&nbsp;вычет, вы можете вернуть часть уплаченного НДФЛ. Поможем с&nbsp;документами.</p>
+        <button type="button" class="textlink" data-inquiry="tax">Запросить справку</button>
+      </div>
+      <div class="benefit">
+        <h3><svg aria-hidden="true" viewBox="0 0 28 28"><circle cx="11" cy="9" r="4.5"/><path d="M2.5 23v-1a7 7 0 0 1 7-6.5h3a7 7 0 0 1 7 6.5v1M19 5a4.5 4.5 0 0 1 0 8m2 3a6.5 6.5 0 0 1 4.5 6v1"/></svg>Профессиональное сообщество</h3>
+        <p>Здесь можно показать проект коллегам, обсудить правки заказчика и&nbsp;посоветоваться, как оценить свою работу.</p>
+        <button type="button" class="textlink" data-inquiry="community">Как присоединиться</button>
+      </div>
+    </div>
+  </details>
+</section>
+<section id="courses" class="wrap block" aria-labelledby="courses-title">
+<div class="catalog-heading">
+<h2 id="courses-title">Курсы центра</h2>
+<div class="filters" role="group" aria-label="Фильтр курсов">
+  <button type="button" aria-pressed="true" data-show="all" aria-controls="catalog">Все курсы</button>
+  <button type="button" aria-pressed="false" data-show="degree" aria-controls="catalog">С дипломом</button>
+  <button type="button" aria-pressed="false" data-show="open" aria-controls="catalog">Набор открыт</button>
+</div>
+</div>
+<div id="catalog">
+<div class="cards short-courses">
+<article id="vk-course" class="course" aria-labelledby="name-vk-course">
+  <div class="course-pic cabin">
+    <img src="vk/evening.webp" alt="Рекламный макет с заснеженным домом в вечернем лесу" width="1672" height="941" loading="lazy">
+    <div class="poster">Давай сбежим<br><em>на выходные?</em></div>
+    <span class="status available"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16 9"/></svg>Набор открыт</span>
+  </div>
+  <div class="inset">
+    <h3 id="name-vk-course">ПРОдвижение ВКонтакте</h3>
+    <p>Оформите сообщество, создадите контент с ИИ и запустите рекламу. Научитесь считать стоимость заявки и управлять бюджетом.</p>
+    <div class="bottom">
+      <div class="start"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 месяца · от 7 900 ₽/мес.</div>
+      <a class="btn compact" href="/vk/">Программа и тарифы</a>
+    </div>
+  </div>
+</article>
+<article id="decor" class="course" data-degree="true" aria-labelledby="name-decor">
+  <a href="/decorator/" target="_blank" rel="noopener" class="course-pic" aria-label="Посмотреть курс «Декоратор интерьера» в новой вкладке">
+    <img src="images/decor.webp" alt="Терракотовое кресло и синяя ваза в солнечной гостиной" width="764" height="508" loading="lazy">
+    <span class="status"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5"/></svg>Набор завершён</span>
+  </a>
+  <div class="inset">
+    <div class="degree"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-1.3 7.6 5.3-2.8 5.3 2.8L16 14m-6.5-5 1.7 1.7 3.4-3.5"/></svg>С дипломом — полный курс</div>
+    <h3 id="name-decor">Декоратор интерьера</h3>
+    <p>Преобразите комнату без капитального ремонта. Соберёте палитру и подберёте мебель, свет, текстиль и искусство под характер хозяев.</p>
+    <p class="decor-diploma-note">Диплом — при прохождении базового курса и всех четырёх дополнительных специализаций.</p>
+    <div class="bottom">
+      <div class="start"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10.5h18m-13 5h.01M12 15.5h.01M16 15.5h.01"/></svg><time datetime="2027-02">Новый набор с февраля 2027</time></div>
+      <div class="course-actions">
+        <a class="btn compact" href="/decorator/" target="_blank" rel="noopener" aria-label="О курсе «Декоратор интерьера»">О курсе</a>
+        <button class="btn compact outline" type="button" data-inquiry="course" aria-label="Предзапись на курс «Декоратор интерьера»"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>Предзапись</button>
+      </div>
+    </div>
+  </div>
+</article>
+<article id="ai" class="course" aria-labelledby="name-ai">
+  <div class="ai-gallery" role="group" aria-label="Три направления курса" aria-roledescription="слайд-шоу">
+    <div class="ai-stage">
+      <a class="course-pic" href="/ai/" aria-label="Открыть программу курса «Нейросети для дизайнеров»">
+        <img class="current" src="images/ai.webp" alt="Графический дизайн — рекламный кадр с кроссовком" width="764" height="508" loading="lazy">
+        <img src="images/ai-wide.webp" alt="Дизайн интерьера — гостиная с терракотовым диваном" aria-hidden="true" width="1400" height="1050" loading="lazy">
+        <img src="images/garden.webp" alt="Ландшафтный дизайн — сад с перголой и цветущей лавандой" aria-hidden="true" width="764" height="508" loading="lazy">
+      </a>
+      <span class="status pre-enroll"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18M9 15.4l2 2 4-4"/></svg>Предзапись открыта</span>
+      <button type="button" id="auto-slides" aria-label="Приостановить слайд-шоу" title="Приостановить слайд-шоу">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path d="M5 2.8v14.4L17 10z"/></svg>
+      </button>
+    </div>
+    <div class="slide-select" role="group" aria-label="Выберите направление дизайна">
+      <button type="button" aria-pressed="true" aria-label="Графический дизайн">Графика</button>
+      <button type="button" aria-pressed="false" aria-label="Дизайн интерьера">Интерьер</button>
+      <button type="button" aria-pressed="false" aria-label="Ландшафтный дизайн">Ландшафт</button>
+    </div>
+  </div>
+  <div class="inset">
+    <h3 id="name-ai">Нейросети для дизайнеров</h3>
+    <p>Создадите с помощью ИИ варианты интерьера, эскизы сада и рекламные образы для бренда. Соберёте идеи в презентацию для клиента.</p>
+    <div class="bottom">
+      <div class="start"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10.5h18m-13 5h.01M12 15.5h.01M16 15.5h.01"/></svg><time datetime="2027-02">Новый набор с февраля 2027</time></div>
+      <div class="course-actions">
+        <a class="btn compact" href="/ai/" aria-label="О курсе «Нейросети для дизайнеров»">О курсе</a>
+        <button class="btn compact outline" type="button" data-inquiry="course" aria-label="Предзапись на курс «Нейросети для дизайнеров»"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>Предзапись</button>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+<section class="professional" id="diplomas">
+<div class="professional-heading">
+  <div class="credential"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M7.5 8H14m-6.5 4H10"/><circle cx="17.5" cy="14" r="4"/><path d="m14.9 17.5-.4 4.5 3-1.5 3 1.5-.4-4.5"/></svg></div>
+  <div><h3>Профессиональные программы с&nbsp;дипломом</h3>
+  <p>У&nbsp;центра есть образовательная лицензия. Пройдите полную программу и&nbsp;успешно сдайте итоговую аттестацию, чтобы получить диплом.</p></div>
+</div>
+<div class="cards qualifications">
+<article id="visualization" class="course" aria-labelledby="name-visualization">
+  <div class="course-pic">
+    <img src="images/visualization.webp" alt="От трёхмерной сетки до готового изображения гостиной" width="764" height="508" loading="lazy">
+    <span class="status"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5"/></svg>Набор завершён</span>
+  </div>
+  <div class="inset">
+    <div class="degree"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-1.3 7.6 5.3-2.8 5.3 2.8L16 14m-6.5-5 1.7 1.7 3.4-3.5"/></svg>С дипломом</div>
+    <h4 id="name-visualization">3D-визуализация</h4>
+    <p>Построите модель интерьера, настроите материалы и освещение. Покажете заказчику, как будет выглядеть комната до начала ремонта.</p>
+    <div class="bottom">
+      <div class="start"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10.5h18m-13 5h.01M12 15.5h.01M16 15.5h.01"/></svg><time datetime="2027-03">Новый набор с марта 2027</time></div>
+      <button class="btn compact outline" type="button" data-inquiry="course" aria-label="Предзапись на курс «3D-визуализация»"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>Предзапись</button>
+    </div>
+  </div>
+</article>
+<article id="graphics" class="course" aria-labelledby="name-graphics">
+  <div class="course-pic">
+    <img src="images/graphics.webp" alt="Фирменная упаковка и полиграфия с геометрическим рисунком" width="764" height="508" loading="lazy">
+    <span class="status"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5"/></svg>Набор завершён</span>
+  </div>
+  <div class="inset">
+    <div class="degree"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-1.3 7.6 5.3-2.8 5.3 2.8L16 14m-6.5-5 1.7 1.7 3.4-3.5"/></svg>С дипломом</div>
+    <h4 id="name-graphics">Графический дизайн</h4>
+    <p>Разработаете фирменный стиль бренда. Создадите логотип, подберёте шрифты и покажете, как дизайн работает на упаковке и в рекламе.</p>
+    <div class="bottom">
+      <div class="start"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10.5h18m-13 5h.01M12 15.5h.01M16 15.5h.01"/></svg><time datetime="2027-03">Новый набор с марта 2027</time></div>
+      <button class="btn compact outline" type="button" data-inquiry="course" aria-label="Предзапись на курс «Графический дизайн»"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>Предзапись</button>
+    </div>
+  </div>
+</article>
+<article id="interiors" class="course" aria-labelledby="name-interiors">
+  <div class="course-pic">
+    <img src="images/interiors.webp" alt="Кухня в оливковых тонах с обеденной зоной у окна" width="764" height="508" loading="lazy">
+    <span class="status"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5"/></svg>Набор завершён</span>
+  </div>
+  <div class="inset">
+    <div class="degree"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-1.3 7.6 5.3-2.8 5.3 2.8L16 14m-6.5-5 1.7 1.7 3.4-3.5"/></svg>С дипломом</div>
+    <h4 id="name-interiors">Дизайнер интерьера</h4>
+    <p>Пройдёте путь от обмеров квартиры до защиты проекта. Подготовите планировку, чертежи и коллажи, подберёте мебель и отделку.</p>
+    <div class="bottom">
+      <div class="start"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10.5h18m-13 5h.01M12 15.5h.01M16 15.5h.01"/></svg><time datetime="2027-04">Новый набор с апреля 2027</time></div>
+      <button class="btn compact outline" type="button" data-inquiry="course" aria-label="Предзапись на курс «Дизайнер интерьера»"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>Предзапись</button>
+    </div>
+  </div>
+</article>
+<article id="garden" class="course" aria-labelledby="name-garden">
+  <div class="course-pic">
+    <img src="images/garden.webp" alt="Сад с дорожкой из светлого камня и зоной отдыха под перголой" width="764" height="508" loading="lazy">
+    <span class="status"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5"/></svg>Набор завершён</span>
+  </div>
+  <div class="inset">
+    <div class="degree"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-1.3 7.6 5.3-2.8 5.3 2.8L16 14m-6.5-5 1.7 1.7 3.4-3.5"/></svg>С дипломом</div>
+    <h4 id="name-garden">Ландшафтный дизайн</h4>
+    <p>Спроектируете сад с учётом рельефа и освещения. Разместите дорожки и зоны отдыха, составите план посадок на участке.</p>
+    <div class="bottom">
+      <div class="start"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10.5h18m-13 5h.01M12 15.5h.01M16 15.5h.01"/></svg><time datetime="2027-04">Новый набор с апреля 2027</time></div>
+      <button class="btn compact outline" type="button" data-inquiry="course" aria-label="Предзапись на курс «Ландшафтный дизайн»"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>Предзапись</button>
+    </div>
+  </div>
+</article>
+</div>
+</section>
+</div>
+<div class="course-links"><a href="#practice" class="textlink">Попробовать задания с курсов</a><button type="button" data-inquiry="help" class="textlink">Помогите выбрать курс</button></div>
+</section>
+<section class="studios pale" id="studios" aria-labelledby="studios-title">
+<div class="wrap block">
+<h2 id="studios-title">Проекты на заказ</h2>
+<article class="studio" id="design-studio">
+  <img src="images/studio.webp" alt="Чертёж квартиры с образцами дерева, плитки, камня и тканей" width="764" height="508" loading="lazy">
+  <div class="studio-info">
+    <h3>Студия дизайна</h3>
+    <p>Разработаем планировку, продумаем освещение и&nbsp;подберём отделку. Возьмём на&nbsp;себя комплектацию интерьера — от&nbsp;подбора мебели и&nbsp;светильников до&nbsp;заказа у&nbsp;поставщиков.</p>
+    <fieldset>
+      <legend>Что включить в проект?</legend>
+      <div class="services">
+        <label><input type="checkbox" value="планировку"><span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/><path d="M4 12l6 6L20 6"/></svg>Планировка</span></label>
+        <label><input type="checkbox" value="3D-визуализацию"><span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/><path d="M4 12l6 6L20 6"/></svg>3D-визуализация</span></label>
+        <label><input type="checkbox" value="подбор мебели"><span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/><path d="M4 12l6 6L20 6"/></svg>Подбор мебели</span></label>
+        <label><input type="checkbox" value="декор"><span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/><path d="M4 12l6 6L20 6"/></svg>Декор</span></label>
+        <label><input type="checkbox" value="комплектацию интерьера"><span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/><path d="M4 12l6 6L20 6"/></svg>Комплектация</span></label>
+      </div>
+    </fieldset>
+    <button class="btn" data-inquiry="design" type="button">Заказать дизайн-проект</button>
+  </div>
+</article>
+<article class="studio" id="development-studio">
+  <img src="images/development.webp" alt="Сайт на экранах ноутбука и смартфона" width="764" height="508" loading="lazy">
+  <div class="studio-info">
+    <h3>Студия разработки</h3>
+    <p>Создаём и&nbsp;продвигаем сайты и&nbsp;лендинги, настраиваем рекламу и&nbsp;чат-ботов. Внедряем <strong>ИИ-сотрудников для оптимизации бизнес-процессов.</strong> Они отвечают клиентам, уточняют детали заказа и&nbsp;передают заявки менеджеру.</p>
+    <fieldset>
+      <legend>Какие услуги вам нужны?</legend>
+      <div class="services">
+        <label><input type="checkbox" value="разработку сайта"><span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/><path d="M4 12l6 6L20 6"/></svg>Сайт</span></label>
+        <label><input type="checkbox" value="создание лендинга"><span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/><path d="M4 12l6 6L20 6"/></svg>Лендинг</span></label>
+        <label><input type="checkbox" value="продвижение сайта"><span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/><path d="M4 12l6 6L20 6"/></svg>Продвижение сайта</span></label>
+        <label><input type="checkbox" value="настройку рекламы"><span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/><path d="M4 12l6 6L20 6"/></svg>Реклама</span></label>
+        <label><input type="checkbox" value="разработку чат-бота"><span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/><path d="M4 12l6 6L20 6"/></svg>Чат-бот</span></label>
+        <label><input type="checkbox" value="внедрение ИИ-сотрудников"><span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/><path d="M4 12l6 6L20 6"/></svg>ИИ-сотрудники</span></label>
+      </div>
+    </fieldset>
+    <button class="btn" data-inquiry="development" type="button">Обсудить проект</button>
+  </div>
+</article>
+</div>
+</section>
+<section id="practice"><div class="wrap block">
 <div class="practice-heading"><h2>Попробуйте сами</h2>
-<div class="tabs" role="group" aria-label="Пример задания"><button aria-pressed="true" aria-controls="palette">Декор</button><button aria-pressed="false" aria-controls="ads">Реклама ВК</button></div></div>
+<div class="tabs" role="group" aria-label="Выберите роль для практики">
+<button type="button" aria-pressed="true" aria-controls="palette">Декоратор</button>
+<button type="button" aria-pressed="false" aria-controls="ads">Маркетолог ВК</button>
+<button type="button" aria-pressed="false" aria-controls="ai-lab">Дизайнер с ИИ</button>
+</div></div>
 <div class="task" id="palette">
 <div class="work room">
 <img src="clay.webp" alt="Гостиная с терракотовым креслом и картиной в тёплых тонах" width="1254" height="1254" loading="lazy">
 <img src="blue.webp" alt="Та же гостиная с синим креслом и другой палитрой картины" width="1254" height="1254" aria-hidden="true" loading="lazy">
 </div>
-<div class="tasktext"><div class="meta">Учебный пример</div>
+<div class="tasktext"><div class="meta">В роли декоратора</div>
 <h3>Одно кресло, два настроения</h3>
 <p>Представьте, что заказчик любит этот уголок, но хочет перемен. Выберите цвет обивки и посмотрите, как его поддерживает картина.</p>
 <div class="options" role="group" aria-label="Выбор палитры"><button aria-pressed="true"><i class="clay"></i>Терракота</button><button aria-pressed="false"><i class="blue"></i>Ультрамарин</button></div>
 <p class="explain" aria-live="polite">Тёплые оттенки кресла и картины перекликаются с деревом столика. Здесь легко представить долгий вечер с книгой.</p>
+<a class="textlink" href="/decorator/">Курс «Декоратор интерьера»</a>
 </div>
 </div>
 <div class="task" id="ads" hidden>
 <div class="work forest"><img src="vk/day.webp" width="1672" height="941" alt="Лесной дом при дневном свете" loading="lazy"><img src="vk/evening.webp" width="1672" height="941" alt="Вечерний свет в окнах дома, на террасе накрыто для двоих" aria-hidden="true" loading="lazy"></div>
-<div class="tasktext"><div class="meta">Учебный пример</div>
+<div class="tasktext"><div class="meta">В роли маркетолога</div>
 <h3>Что заставит остановить прокрутку?</h3>
 <p>Вам нужно сдать дом на выходные. Сравните два объявления и решите, какое захотелось бы отправить близкому человеку.</p>
 <div class="options" role="group" aria-label="Вариант объявления"><button aria-pressed="true">Первый</button><button aria-pressed="false">Второй</button></div>
 <p class="explain" aria-live="polite">«Сдаётся дом на двоих. В доме есть камин, на террасе — горячий чан. Подробности в сообщениях».</p>
-<a class="textlink" href="vk/#about">Посмотреть оба объявления на странице курса</a>
+<a class="textlink" href="/vk/">Курс «ПРОдвижение ВКонтакте»</a>
 </div>
 </div>
+<div class="task" id="ai-lab" hidden>
+  <div class="ai-reveal" style="--split:42%">
+    <img src="images/ai-wide.webp" width="1400" height="1050" loading="lazy" alt="Визуализация гостиной при дневном свете">
+    <img src="images/ai-blue.webp" width="1400" height="1050" loading="lazy" alt="Гостиная в кобальтовой палитре" aria-hidden="true">
+    <img src="images/ai-light.webp" width="1400" height="1050" loading="lazy" alt="Та же гостиная при свете ламп" aria-hidden="true">
+    <img class="sketch" src="images/ai-sketch.webp" width="1400" height="1050" loading="lazy" alt="Карандашный эскиз гостиной">
+    <span class="split-line" aria-hidden="true"><i></i></span>
+    <input type="range" min="0" max="100" value="42" aria-label="Сравнить эскиз и визуализацию" aria-valuetext="Эскиз 42%, визуализация 58%">
+  </div>
+  <div class="tasktext">
+    <div class="meta">В роли дизайнера с ИИ</div>
+    <h3>От эскиза к&nbsp;интерьеру</h3>
+    <p>Клиенту нравится планировка, но&nbsp;он сомневается в&nbsp;цвете. Выберите вариант и&nbsp;передвиньте разделитель на&nbsp;фото, чтобы сравнить результат с&nbsp;эскизом.</p>
+    <div class="options" role="group" aria-label="Вариант визуализации">
+      <button type="button" aria-pressed="true">Терракота</button>
+      <button type="button" aria-pressed="false">Кобальт</button>
+      <button type="button" aria-pressed="false">Вечер</button>
+    </div>
+    <p class="explain" aria-live="polite">В дневном свете терракотовый диван поддерживает тёплый оттенок деревянных стен.</p>
+    <a class="textlink" href="/ai/">Курс «Нейросети для дизайнеров»</a>
+  </div>
+</div>
 </div></section>
-<section id="school" class="wrap block school"><div><div class="meta">О школе</div><h2>Центр дизайна<br>и IT-технологий</h2></div><div>
-<p>В DIZAINITYS учатся взрослые, которые хотят освоить творческую профессию или продвигать своё дело. Основатель центра — Ольга Бенаи.</p>
-<p>В основе занятий — работа над проектом. Декоратор собирает палитру и подбирает предметы под задачу клиента. Предприниматель готовит объявления и проверяет, какие из них приводят к обращениям.</p>
-</div></section>
+<section id="offers" class="wrap offers" aria-labelledby="offers-title">
+  <div class="box-banner">
+    <div class="box-copy">
+      <div class="box-tag"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.3" y="8" width="19.4" height="4.5" rx="1.2"/><path d="M4 12.5v7.3c0 1 .6 1.6 1.6 1.6h12.8c1 0 1.6-.6 1.6-1.6v-7.3M12 8v13.4M12 8c-4.5 0-7.2-1-7.2-3.1a2.6 2.6 0 0 1 4.6-1.7C10.7 4.6 12 8 12 8Zm0 0c4.5 0 7.2-1 7.2-3.1a2.6 2.6 0 0 0-4.6-1.7C13.3 4.6 12 8 12 8Z"/></svg>Акции и спецпредложения</div>
+      <h2 id="offers-title"><span>Дизайн-бокс</span> <em>для вас</em></h2>
+      <p>Какую задачу вы бы доверили нейросети? Выберите один из&nbsp;трёх подарков — контент-план, коммерческое предложение или презентацию за&nbsp;5&nbsp;минут.</p>
+      <a href="/gift/" target="_blank" rel="noopener" class="btn" aria-describedby="box-note">Открыть дизайн-бокс</a>
+      <small id="box-note">Тестовая версия. Пока доступен только просмотр подарков.</small>
+    </div>
+    <div class="box-visual" aria-hidden="true"><img width="680" height="1000" loading="lazy" src="images/design-box.webp" alt=""></div>
+  </div>
+</section>
 <section id="contacts" class="wrap contact">
-<div><h2>С чего начать?</h2><p>Расскажите, чем вы занимаетесь и чему хотите научиться. Администратор поможет выбрать программу.</p></div>
-<button class="btn" data-inquiry="help">Спросить о курсах</button>
+<div><h2>С чего начать?</h2><p>Расскажите, чему хотите научиться или какой проект задумали. Поможем выбрать курс или свяжем вас с нужной студией.</p></div>
+<button class="btn" type="button" data-inquiry="contact">Связаться с центром</button>
 </section>
 </main>
-<footer class="wrap"><a href="#top" class="logo"><img src="vk/logo.png?v=f92e8c32e679" height="122" width="390" alt="DIZAINITYS"></a>
-<span>Центр дизайна и IT-технологий</span>
+<footer class="wrap"><a href="#top" class="logo"><img src="vk/logo.png" height="122" width="390" alt="DIZAINITYS"></a>
+<span>Центр дизайна и <b class="accent">IT</b>-технологий</span>
 <a class="textlink" href="https://vk.ru/dizainitys" target="_blank" rel="noopener">Мы ВКонтакте</a></footer>
-<dialog aria-labelledby="title"><button class="close" aria-label="Закрыть">×</button>
+<dialog aria-labelledby="title" aria-describedby="instructions">
+<button type="button" class="close" aria-label="Закрыть">×</button>
+<div id="prebook" hidden>Предзапись на курс</div>
 <h2 id="title">Помощь с выбором</h2>
-<p>Скопируйте текст и отправьте его в сообщения сообщества DIZAINITYS во ВКонтакте.</p>
+<p id="instructions">Скопируйте текст и отправьте его в сообщения сообщества <span class="wordmark">DIZAIN<span>IT</span>YS</span> во ВКонтакте.</p>
+<a id="tax-guide" hidden class="textlink" href="https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/soc_nv/soc_nv_ob/" target="_blank" rel="noopener">Условия вычета на сайте ФНС</a>
 <label for="message">Ваше сообщение</label><textarea id="message" rows="5"></textarea>
-<button class="btn outline" id="copy" aria-live="polite">Скопировать текст</button>
+<button type="button" class="btn outline" id="copy" aria-live="polite">Скопировать текст</button>
 <a class="btn" target="_blank" rel="noopener" href="https://vk.ru/dizainitys">Открыть сообщество ВК</a>
 </dialog>
-</body></html>
+<nav aria-label="Разделы сайта" style="display:flex;flex-wrap:wrap;gap:20px;padding:24px;justify-content:center;background:#102541;color:white"><a style="color:white" href="/vk/">ПРОдвижение</a><a style="color:white" href="/ai/">Нейросети</a><a style="color:white" href="/decorator/">Декоратор</a><a style="color:white" href="/gift/">Дизайн-бокс</a><a style="color:white" href="/account/">Личный кабинет</a></nav></body></html>

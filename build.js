@@ -1,5 +1,5 @@
 const fs=require('node:fs'),crypto=require('node:crypto')
-for(const dir of ['','vk/','learn/','admin/','account/']){
+for(const dir of ['learn/','admin/','account/']){
  const file='public/'+dir+'index.html'
  const html=fs.readFileSync(file,'utf8').replace(/(src|href)="([a-zA-Z0-9_./-]+\.(?:css|js|png))(?:\?v=\w+)?"/g,(_,attr,url)=>{
    const path='public/'+(url.startsWith('/')?'':dir)+url
@@ -14,29 +14,59 @@ const pages = {
   '/vk/': 'https://dizainitys-vk-course.olga13gpt.chatgpt.site',
   '/decorator/': 'https://decorator-interior-design-course.olga13gpt.chatgpt.site'
 }
-async function importPage([route, origin]) {
-  const res = await fetch(origin, {redirect:'error', signal:AbortSignal.timeout(20000)})
-  if (!res.ok || !res.headers.get('content-type')?.includes('text/html'))
-    throw Error(route+' HTTP '+res.status)
-  let html = await res.text()
-  const title = html.match(/<title[^>]*>(.*?)<\/title>/is)?.[1] || ''
-  console.log(route, title.slice(0,120), html.length)
-  if (!/дизайн|dizainitys|декоратор|продвижение/i.test(title))
-    throw Error('Unexpected page at '+route)
-  if (/<base\b/i.test(html)) throw Error('Check base URL for '+route)
-
-  const dir='public'+route
-  fs.mkdirSync(dir,{recursive:true})
-  const refs=[...html.matchAll(/(?:src|href|poster)="([^"]+)"/g)].map(m=>m[1])
-  for(const ref of new Set(refs)){
-    const u=new URL(ref,origin)
-    if(u.origin!==origin||!/\.(js|css|woff2|png|webp|svg|jpe?g|mp4|gif)$/i.test(u.pathname)) continue
-    const file=dir+u.pathname.slice(1)
-    const response=await fetch(u)
-    if(!response.ok) {console.log('missing',file);continue}
-    fs.mkdirSync(require('path').dirname(file),{recursive:true})
-    fs.writeFileSync(file,Buffer.from(await response.arrayBuffer()))
-  }
-  fs.writeFileSync(dir+'index.html',html)
+const assets={
+  "/vk/Inter.woff2": "/vk/",
+  "/vk/lora.ttf": "/vk/",
+  "/vk/evening.webp": "/vk/",
+  "/vk/day.webp": "/vk/",
+  "/decorator/assets/Inter.woff2": "/decorator/",
+  "/decorator/assets/studio.webp": "/decorator/",
+  "/decorator/assets/studio-evening-artlights.webp": "/decorator/",
+  "/vk/logo.png": "/vk/",
+  "/images/teacher.webp": "/",
+  "/school.webp": "/",
+  "/images/developer.webp": "/",
+  "/images/decor.webp": "/",
+  "/images/ai.webp": "/",
+  "/images/ai-wide.webp": "/",
+  "/images/garden.webp": "/",
+  "/images/visualization.webp": "/",
+  "/images/graphics.webp": "/",
+  "/images/interiors.webp": "/",
+  "/images/studio.webp": "/",
+  "/images/development.webp": "/",
+  "/clay.webp": "/",
+  "/blue.webp": "/",
+  "/images/ai-blue.webp": "/",
+  "/images/ai-light.webp": "/",
+  "/images/ai-sketch.webp": "/",
+  "/images/design-box.webp": "/",
+  "/decorator/assets/logo.png": "/decorator/",
+  "/decorator/assets/living.webp": "/decorator/",
+  "/decorator/assets/living-before.webp": "/decorator/",
+  "/decorator/assets/bed.webp": "/decorator/",
+  "/decorator/assets/dining.webp": "/decorator/",
+  "/decorator/assets/sea.webp": "/decorator/",
+  "/decorator/assets/wine.webp": "/decorator/",
+  "/decorator/assets/swatches.webp": "/decorator/",
+  "/decorator/assets/bedroom-basic.webp": "/decorator/",
+  "/decorator/assets/bedroom-designed.webp": "/decorator/",
+  "/vk/hero.webp": "/vk/",
+  "/decorator/assets/dining-before.webp": "/decorator/",
+  "/decorator/assets/bed-before.webp": "/decorator/"
 }
-Promise.all(Object.entries(pages).map(importPage)).catch(err=>{console.error(err);process.exitCode=1})
+async function bundle(){
+ const queue=Object.entries(assets)
+ async function worker(){
+  while(queue.length){
+   const [path,dir]=queue.shift()
+   const url=pages[dir]+'/'+path.slice(dir.length)
+   const res=await fetch(url,{signal:AbortSignal.timeout(30000)})
+   if(!res.ok||res.headers.get('content-type')?.includes('text/html')) throw Error('Invalid resource '+path+' '+res.status)
+   fs.mkdirSync(require('node:path').dirname('public'+path),{recursive:true})
+   fs.writeFileSync('public'+path,Buffer.from(await res.arrayBuffer()))
+  }
+ }
+ await Promise.all(Array.from({length:6}, worker))
+}
+bundle().catch(err=>{console.error(err);process.exitCode=1})

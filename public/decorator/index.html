@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="/decorator/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Декоратор интерьера — курс с нуля в DIZAINITYS</title>
+  <meta name="description" content="Научитесь преображать интерьеры без ремонта за 3 месяца. Сравните комнаты до и после декорирования, попробуйте подобрать декор и узнайте программу курса DIZAINITYS.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="assets/Inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="large" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M7 20a9.5 9.5 0 1 0-3-3l-1 4Z"/><path d="M8 10h8M8 14h5"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="wrap head">
+    <a href="#top" class="brand"><img src="assets/logo.png" width="390" height="122" alt="DIZAINITYS — Центр дизайна и IT-технологий"></a>
+    <nav id="nav" aria-label="Разделы курса">
+      <a href="#about">О курсе</a><a href="#transformations">Было / Стало</a><a href="#program">Программа</a><a href="#practice">Практика</a><a href="#prices">Стоимость</a>
+    </nav>
+    <a class="btn small" href="#prices">Записаться<span>&nbsp;на курс</span></a>
+    <button class="menu" aria-controls="nav" aria-label="Меню" aria-expanded="false"><svg class="icon" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="hero" id="about">
+    <div class="wrap intro">
+      <div class="headline">
+        <div class="kicker"><svg class="icon" viewBox="0 0 28 26" aria-hidden="true"><path d="M1 9 14 3 27 9 14 15Z M6 12v7Q14 25 22 19v-7M26 9v9"/></svg>Курс с нуля <i></i> 3 месяца</div>
+        <h1>Декоратор<br><span>интерьера<svg aria-hidden="true" viewBox="0 0 430 19" preserveAspectRatio="none"><path d="M3 15Q182 -9 426 11Q430 13 417 15Q183 4 7 19Z" fill="#15ba7b"/></svg></span></h1>
+        <p>Научитесь преображать интерьеры без&nbsp;ремонта с&nbsp;помощью цвета, света и&nbsp;текстиля.</p>
+      </div>
+      <div class="hero-demo" id="rooms">
+        <div class="compare" id="hero-compare" role="group" aria-label="Гостиная до и после декорирования">
+          <img class="after" src="assets/living.webp" width="1254" height="1254" fetchpriority="high" alt="Гостиная с оливковыми шторами, картиной и ветками в керамической вазе">
+          <img class="before" src="assets/living-before.webp" width="1254" height="1254" fetchpriority="high" alt="Та же гостиная с бежевым диваном и пустым деревянным столиком">
+          <span class="divider" aria-hidden="true"><span class="handle"><svg viewBox="0 0 28 24" class="icon"><path d="m10 6-6 6 6 6m8-12 6 6-6 6"/></svg></span></span>
+          <input type="range" min="0" max="100" value="44" aria-label="Сравнить комнату до и после декорирования">
+          <button class="tag left" data-edge="100" title="Показать исходную комнату">Было</button>
+          <button class="tag right" data-edge="0" title="Показать результат">Стало</button>
+          <button class="zoom" aria-label="Увеличить сравнение"><svg class="icon" aria-hidden="true"><use href="#large"/></svg></button>
+        </div>
+        <div class="rooms" role="group" aria-label="Выберите комнату">
+          <button data-room="living" aria-pressed="true"><img src="assets/living.webp" alt="">Гостиная</button>
+          <button data-room="bed" aria-pressed="false"><img src="assets/bed.webp" alt="">Спальня</button>
+          <button data-room="dining" aria-pressed="false"><img src="assets/dining.webp" alt="">Столовая</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <ul class="wrap facts">
+    <li><span><b>С нуля до своего проекта</b>Опыт в дизайне не обязателен</span></li>
+    <li><span><b>Доступ к урокам</b>Учитесь в удобное время</span></li>
+    <li><span><b>Проект в портфолио</b>От концепции до сметы</span></li>
+  </ul>
+  <section class="palette-experience block" id="transformations" aria-labelledby="palette-title">
+    <div class="wrap palette-experience-grid" id="experiment-color">
+      <div class="palette-story">
+        <div class="kicker">Цветовые решения</div>
+        <h2 id="palette-title">Один интерьер.<br>Три характера.</h2>
+        <p>Мебель остаётся. Меняются цвет, текстиль и искусство — и комната рассказывает совсем другую историю.</p>
+        <p class="palette-instruction">Нажмите на палитру и выберите своё настроение.</p>
+        <div class="mood-options" role="group" aria-label="Цветовое решение интерьера">
+          <button type="button" data-mood="living" aria-pressed="true"><span class="mood-dots" aria-hidden="true" style="--a:#b8b68a;--b:#58613a;--c:#b86c41"><i></i><i></i><i></i></span><span>Оливковый сад<small>Природные оттенки и мягкие фактуры</small></span></button>
+          <button type="button" data-mood="sea" aria-pressed="false"><span class="mood-dots" aria-hidden="true" style="--a:#d4e5ec;--b:#7198b4;--c:#234b73"><i></i><i></i><i></i></span><span>Утро у моря<small>Воздух, свежесть и лёгкий текстиль</small></span></button>
+          <button type="button" data-mood="wine" aria-pressed="false"><span class="mood-dots" aria-hidden="true" style="--a:#d4b7a8;--b:#9b4b43;--c:#641e36"><i></i><i></i><i></i></span><span>Вечер в Париже<small>Глубокий цвет и камерная атмосфера</small></span></button>
+        </div>
+      </div>
+      <div class="mood-showcase">
+        <div class="mood-photo" role="group" aria-label="Выбранное цветовое решение">
+          <img data-mood-image="living" src="assets/living.webp" width="1254" height="1254" loading="lazy" alt="Оливковые шторы и подушки поддерживают палитру картины" class="active">
+          <img data-mood-image="sea" src="assets/sea.webp" width="1254" height="1254" loading="lazy" alt="Морской пейзаж и голубой текстиль создают светлое настроение">
+          <img data-mood-image="wine" src="assets/wine.webp" width="1254" height="1254" loading="lazy" alt="Винные портьеры и картины создают выразительный интерьер">
+          <img class="mood-original" src="assets/living-before.webp" width="1254" height="1254" loading="lazy" alt="Исходная гостиная без декора" aria-hidden="true">
+          <span class="tag" id="mood-tag">Оливковый сад</span>
+          <button type="button" class="mood-before" aria-pressed="false">Показать исходную комнату</button>
+        </div>
+        <p id="mood-description" role="status">Оливковый цвет связывает картину, шторы и подушки. Дерево и керамика добавляют природного тепла.</p>
+        <p class="mood-disclaimer">Учебные визуализации, созданные с помощью ИИ.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="practice">
+    <div class="two studio" id="decorator-studio">
+      <div>
+        <div class="kicker">Мини-практикум</div>
+        <h2>Попробуйте себя в&nbsp;роли декоратора</h2>
+        <p>Начните с гостиной без декора и добавляйте детали по очереди. Что сильнее изменит комнату?</p>
+        <div class="stages" role="group" aria-label="Этапы декорирования">
+          <button data-step="1"><span><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></span>Подобрать шторы и подушки</button>
+          <button data-step="2"><span><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></span>Добавить тёплый свет</button>
+          <button data-step="3"><span><svg class="icon" aria-hidden="true"><use href="#tick"/></svg></span>Развесить картины и расставить декор</button>
+        </div>
+        <button class="textlink" id="reset-scene" disabled>Начать заново</button>
+      </div>
+      <div class="studio-side">
+        <div class="studio-view" role="img" aria-label="Гостиная без декора"><div class="scene"></div><span class="tag" id="scene-tag">Без декора</span></div>
+        <div class="row">
+          <button id="hold" class="textlink" disabled>Удерживайте для сравнения</button>
+          <div class="switch" role="group" aria-label="Время суток"><button data-time="day" aria-pressed="true">День</button><button data-time="night" aria-pressed="false">Вечер</button></div>
+        </div>
+        <p id="task" role="status">Добавьте текстиль, чтобы задать палитру комнаты.</p>
+      </div>
+    </div>
+  </section>
+  <section id="program" class="tint block">
+    <div class="wrap two syllabus">
+      <div class="program-head">
+        <div class="kicker">От вдохновения — к своему проекту</div>
+        <h2>Создавайте интерьеры,<br>в которые хочется возвращаться</h2>
+        <p>Освойте искусство преображать пространство с помощью цвета, света и деталей. Для своего дома — или новой творческой профессии.</p>
+        <img src="assets/swatches.webp" loading="lazy" width="1536" height="1024" alt="Подбор тканей, дерева и камня для интерьера">
+      </div>
+      <div class="short-program">
+        <h3>Что будет на курсе</h3>
+        <ul class="overview-list">
+          <li>Научитесь сочетать мебель, свет, цвет, фактуры, текстиль, декор и предметы искусства.</li>
+          <li>Сможете создавать цельные, выразительные интерьеры без капитального ремонта.</li>
+          <li>Будете собирать мудборды и цифровые коллажи, продумывать расстановку и подбирать предметы под бюджет.</li>
+          <li>Разработаете декор-проект для портфолио: от идеи и палитры до списка покупок и презентации.</li>
+        </ul>
+        <p>Хотите больше? Продолжите обучение в направлениях хоумстейджинга, флиппинга, интерьерной фотографии и комплектации.</p>
+      </div>
+    </div>
+  </section>
+  <section class="block monthly-program" id="month-modules" aria-labelledby="monthly-program-title">
+    <div class="wrap">
+      <div class="kicker">Три месяца — три шага к своему декор-проекту</div>
+      <h2 id="monthly-program-title">Программа обучения по месяцам</h2>
+      <div class="course-month-tabs" role="tablist" aria-label="Месяц обучения">
+        <button type="button" id="month-tab-1" role="tab" aria-selected="true" aria-controls="month-panel-1" tabindex="0" data-month-tab="1">1-й месяц</button>
+        <button type="button" id="month-tab-2" role="tab" aria-selected="false" aria-controls="month-panel-2" tabindex="-1" data-month-tab="2">2-й месяц</button>
+        <button type="button" id="month-tab-3" role="tab" aria-selected="false" aria-controls="month-panel-3" tabindex="-1" data-month-tab="3">3-й месяц</button>
+      </div>
+      <div id="month-panel-1" class="course-month-panel" role="tabpanel" aria-labelledby="month-tab-1">
+        <p class="month-theme">Идея и характер интерьера</p>
+        <details class="course-module" name="month-1-module" open>
+          <summary><span>Модуль 1</span>Задача и анализ пространства</summary>
+          <div class="module-description"><p>Учитесь слышать заказчика: образ жизни, пожелания, ограничения и то, что важно сохранить в комнате.</p><p><b>Практика.</b> Составите бриф и карту задач для выбранного пространства.</p></div>
+        </details>
+        <details class="course-module" name="month-1-module">
+          <summary><span>Модуль 2</span>Зонирование и композиция</summary>
+          <div class="module-description"><p>Разбираете сценарии жизни, основы эргономики, пропорции и визуальные акценты. Продумываете удобную расстановку.</p><p><b>Практика.</b> Намечаете зоны комнаты и собираете схему расстановки мебели.</p></div>
+        </details>
+        <details class="course-module" name="month-1-module">
+          <summary><span>Модуль 3</span>Стиль, цвет и концепция</summary>
+          <div class="module-description"><p>Ищете идею интерьера, отбираете референсы, сочетаете основные цвета и акценты.</p><p><b>Практика.</b> Создадите палитру и мудборд — доску настроения будущего интерьера.</p></div>
+        </details>
+      </div>
+      <div id="month-panel-2" class="course-month-panel" role="tabpanel" aria-labelledby="month-tab-2" hidden>
+        <p class="month-theme">Мебель, свет и текстиль</p>
+        <details class="course-module" name="month-2-module" open>
+          <summary><span>Модуль 4</span>Материалы и фактуры</summary>
+          <div class="module-description"><p>Знакомитесь с сочетаниями дерева, металла, стекла и тканей. Учитесь видеть, как фактуры поддерживают характер комнаты.</p><p><b>Практика.</b> Соберёте подборку материалов под свою концепцию.</p></div>
+        </details>
+        <details class="course-module" name="month-2-module">
+          <summary><span>Модуль 5</span>Мебель и сценарии освещения</summary>
+          <div class="module-description"><p>Подбираете мебель по размерам и задачам пространства. Разделяете свет для работы, отдыха и создания атмосферы.</p><p><b>Практика.</b> Подберёте мебель и светильники, подготовите цифровой коллаж комнаты.</p></div>
+        </details>
+        <details class="course-module" name="month-2-module">
+          <summary><span>Модуль 6</span>Текстиль в интерьере</summary>
+          <div class="module-description"><p>Разбираете шторы, ковры, подушки, покрывала и оформление кровати. Сочетаете оттенки, рисунки и фактуры.</p><p><b>Практика.</b> Создадите текстильную подборку для своего проекта.</p></div>
+        </details>
+      </div>
+      <div id="month-panel-3" class="course-month-panel" role="tabpanel" aria-labelledby="month-tab-3" hidden>
+        <p class="month-theme">Детали, проект и портфолио</p>
+        <details class="course-module" name="month-3-module" open>
+          <summary><span>Модуль 7</span>Искусство и интерьерные акценты</summary>
+          <div class="module-description"><p>Подбираете картины, зеркала и растения. Учитесь соотносить масштаб предмета с мебелью и пространством.</p><p><b>Практика.</b> Определите акценты и их расположение в комнате.</p></div>
+        </details>
+        <details class="course-module" name="month-3-module">
+          <summary><span>Модуль 8</span>Стилизация и подбор предметов</summary>
+          <div class="module-description"><p>Собираете композиции на полках, консолях и столиках. Продумываете покупки, варианты замены и бюджет.</p><p><b>Практика.</b> Оформите виньетку и подготовите список покупок с предварительной сметой.</p></div>
+        </details>
+        <details class="course-module" name="month-3-module">
+          <summary><span>Модуль 9</span>Ваш декор-проект</summary>
+          <div class="module-description"><p>Объединяете концепцию, коллаж и подбор предметов в понятную историю преображения комнаты. Учитесь объяснять свои решения.</p><p><b>Практика.</b> Соберёте итоговую презентацию проекта для себя или портфолио.</p></div>
+        </details>
+      </div>
+      <p class="note">Предварительное распределение тем по месяцам. Содержание модулей будет уточняться.</p>
+    </div>
+  </section>
+  <section class="planning-experience block" id="planning" aria-labelledby="planning-title">
+    <div class="wrap bedroom-experiment" id="experiment-plan" aria-labelledby="planning-title" data-layout="base">
+      <div class="bedroom-toolbar">
+        <div><div class="kicker">Мини-практикум</div><h2 id="planning-title">Планировочные решения</h2></div>
+        <div class="bedroom-choices" role="group" aria-label="Расстановка в спальне">
+          <button type="button" data-layout-choice="base" aria-pressed="true">Обычная расстановка</button>
+          <button type="button" data-layout-choice="designed" aria-pressed="false">Продуманная расстановка</button>
+        </div>
+      </div>
+      <div class="bedroom-comparison">
+        <figure class="bedroom-plan-figure"><figcaption>Схема</figcaption>
+          <div class="plan-drawing" data-layout="base" role="img" aria-label="Схема спальни с окном и дверью: кровать, две тумбочки и шкаф-купе">
+            <svg viewBox="0 0 690 690" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="bedroom-floor" width="55" height="36" patternUnits="userSpaceOnUse"><rect width="55" height="36" fill="#f0e7d6"/><path d="M0 36H55M0 0V36M55 0V36" fill="none" stroke="#dcccb3" stroke-width="1"/></pattern>
+                <pattern id="bedroom-panels" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#ad8d64"/><path d="M3 0V10" stroke="#81633e" stroke-width="2"/></pattern>
+              </defs>
+              <rect x="70" y="70" width="550" height="550" rx="3" fill="url(#bedroom-floor)" stroke="#344f49" stroke-width="12"/>
+              <path d="M618 230V470" stroke="#aecfd9" stroke-width="14"/><path d="M614 230V470" stroke="#f2fafb" stroke-width="3"/>
+              <path d="M70 535V607" stroke="#f8f3e8" stroke-width="17"/><path d="M70 607H139M139 607Q139 538 70 538" fill="none" stroke="#8e9c8b" stroke-width="2"/>
+              <g class="plan-base">
+
+                <rect x="90" y="100" width="66" height="190" rx="3" fill="#c4b39b" stroke="#a4947d" stroke-width="2"/><path d="M92 162H154M92 227H154" stroke="#9d8e77" stroke-width="2"/>
+                <rect x="350" y="104" width="160" height="205" rx="7" fill="#ddd3c3" stroke="#aa9a83" stroke-width="3"/>
+                <rect x="350" y="104" width="160" height="24" rx="4" fill="#b8a087"/>
+                <rect x="360" y="136" width="64" height="37" rx="8" fill="#f9f6ed"/><rect x="436" y="136" width="64" height="37" rx="8" fill="#f9f6ed"/>
+                <rect x="360" y="182" width="140" height="116" rx="5" fill="#eee8dc"/>
+                <rect x="309" y="119" width="31" height="36" rx="4" fill="#bb9b76"/><rect x="520" y="119" width="31" height="36" rx="4" fill="#bb9b76"/>
+                <text x="123" y="199" class="furniture-label" transform="rotate(-90 123 199)">Шкаф-купе</text>
+              </g>
+              <g class="plan-designed">
+                <rect x="317" y="102" width="237" height="255" rx="12" fill="#cec7ac" stroke="#b1ac8c" stroke-width="2"/><path d="M326 113H544M326 346H544" stroke="#e9e1cb" stroke-width="5" stroke-dasharray="4 5"/>
+                <rect x="82" y="82" width="177" height="212" fill="#e2d4bc"/>
+                <path d="M265 75V300H194M127 300H75" stroke="#8e806b" stroke-width="8" fill="none"/>
+                <rect x="89" y="90" width="156" height="42" fill="#b8a48a"/><path d="M104 99V127M125 99V127M146 99V127M167 99V127M188 99V127M209 99V127M230 99V127" stroke="#f3e9d8" stroke-width="7"/>
+                <rect x="89" y="139" width="42" height="143" fill="#b8a48a"/><path d="M91 173H129M91 210H129M91 247H129" stroke="#e5d5bd" stroke-width="3"/>
+                <rect x="298" y="79" width="275" height="17" rx="3" fill="url(#bedroom-panels)"/>
+                <rect x="393" y="71" width="80" height="8" fill="#9a694e"/>
+                <rect x="350" y="104" width="160" height="205" rx="8" fill="#d8c5a7" stroke="#9f8b6c" stroke-width="3"/>
+                <rect x="350" y="104" width="160" height="24" rx="5" fill="#b59e7f"/>
+                <rect x="358" y="136" width="66" height="38" rx="8" fill="#f9f6ec"/><rect x="436" y="136" width="66" height="38" rx="8" fill="#f9f6ec"/>
+                <rect x="369" y="167" width="43" height="28" rx="5" fill="#647a60"/><rect x="450" y="167" width="43" height="28" rx="5" fill="#ba7657"/>
+                <rect x="358" y="200" width="144" height="97" rx="5" fill="#eee4ce"/><path d="M358 257H502V294H358Z" fill="#8a9b78"/><path d="M358 268H502M358 279H502" stroke="#bac2a3" stroke-width="2"/>
+                <rect x="309" y="119" width="31" height="36" rx="4" fill="#b29068"/><circle cx="324" cy="132" r="9" fill="#f0d493"/>
+                <rect x="520" y="119" width="31" height="36" rx="4" fill="#b29068"/><circle cx="535" cy="132" r="9" fill="#f0d493"/>
+                <path d="M595 221V475" stroke="#9eaa7d" stroke-width="18"/>
+                <g fill="#678466" stroke="#49674d" stroke-width="2"><ellipse cx="565" cy="205" rx="19" ry="31" transform="rotate(35 565 205)"/><ellipse cx="565" cy="205" rx="19" ry="31" transform="rotate(-35 565 205)"/></g><circle cx="565" cy="205" r="9" fill="#c99a70"/>
+                <rect x="503" y="507" width="65" height="68" rx="22" fill="#7c8d6b" stroke="#4e674b" stroke-width="3" transform="rotate(-15 535 541)"/><circle cx="580" cy="550" r="17" fill="#b29265"/>
+                <text x="195" y="209" class="wardrobe-label">Гардеробная</text>
+                <text x="195" y="234" class="wardrobe-dream">Моя мечта</text>
+              </g>
+              <g class="furniture-annotations">
+                <rect x="383" y="216" width="94" height="28" rx="8" fill="#fffdf4" fill-opacity=".92"/>
+                <text x="430" y="235" class="furniture-label">Кровать</text>
+                <rect x="325" y="22" width="209" height="30" rx="9" fill="#fffdf4"/>
+                <text x="430" y="43" class="bedside-label">Прикроватные тумбы</text>
+                <path d="M343 53H324V119M517 53H535V119" fill="none" stroke="#6685a7" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="324" cy="119" r="3" fill="#6685a7"/><circle cx="535" cy="119" r="3" fill="#6685a7"/>
+              </g>
+            </svg>
+          </div>
+        </figure>
+        <figure class="bedroom-visual-figure"><figcaption>Как выглядит комната</figcaption>
+          <div class="bedroom-visual">
+            <img class="bedroom-basic" src="assets/bedroom-basic.webp" width="1024" height="768" loading="lazy" alt="Обычная спальня: светлая кровать, две тумбочки, шкаф-купе слева и окно справа">
+            <img class="bedroom-designed" src="assets/bedroom-designed.webp" width="1024" height="768" loading="lazy" alt="Продуманная спальня: панельное изголовье, большая картина, ковёр, растения и отдельная гардеробная" aria-hidden="true">
+          </div>
+        </figure>
+      </div>
+      <p class="bedroom-footnote">Учебная концепция · визуализации созданы с помощью ИИ</p>
+    </div>
+  </section>
+  <section class="block tint" id="prices">
+    <div class="wrap">
+      <h2>Стоимость обучения</h2>
+      <p class="lead">Начните с декорирования или выберите полную программу с четырьмя специализациями.</p>
+      <div class="pricing pricing-base">
+        <article>
+          <div class="kicker">Базовый курс</div>
+          <h3>Декоратор интерьера</h3>
+          <ul><li>Базовая программа — 3 месяца</li><li>Доступ к урокам — учитесь в удобное время</li><li>Декор-проект с коллажем и сметой</li></ul>
+          <div class="cost">51 000 ₽</div>
+          <span>За весь базовый курс</span>
+          <button class="btn" data-offer="base">Оплатить базовый курс</button>
+        </article>
+
+      </div>
+
+      <details class="custom">
+        <summary><span class="boost-eyebrow">Расширьте свою практику</span>Больше навыков — больше возможностей для заказов<span class="boost-caption">Четыре дополнительных направления. Откройте и соберите свой набор навыков.</span></summary>
+        <p class="boost-intro">Готовьте квартиры к сдаче, снимайте интерьеры, ведите закупки или изучайте обновление объектов для перепродажи. Выбирайте направления под свои задачи.</p>
+        <div id="courses"></div>
+        <p class="note">Нажмите «Добавить», чтобы включить направление в расчёт. Нажмите «Убрать», чтобы исключить. Здесь стоимость складывается без скидки.</p>
+        <div class="calc row">
+          <div><span id="selection-label"></span><b class="cost" id="selection-price" aria-live="polite" aria-atomic="true"></b><span class="selection-rule">Полная стоимость выбранного набора · без скидки</span></div>
+          <button class="btn" id="selection-open">Оплатить выбранную программу</button>
+        </div>
+
+      </details>
+      <div class="pricing pricing-bundle">
+        <article class="full">
+          <div class="kicker">Все направления выгоднее вместе <span>−30%</span></div>
+          <div class="diploma-badge">С дипломом</div>
+          <h3>Полный курс: декоратор и 4 специализации</h3>
+          <ul><li>Всё, что входит в базовый курс</li><li>Хоумстейджинг, флиппинг, интерьерная фотография и комплектация</li><li>Итоговый проект</li><li>Возможность получить диплом после прохождения базы и всех четырёх специализаций</li></ul>
+          <div class="cost"><strong id="bundle-price"></strong> <del id="full-price"></del></div>
+          <span id="saving"></span>
+          <button class="btn" data-offer="all">Оплатить полный курс</button>
+        </article>
+      </div>
+      <p class="note">Стоимость специализаций и полной программы предварительная. Скидка 30% действует только при покупке всех пяти курсов вместе. <a href="#diploma">Условия получения диплома</a></p>
+    </div>
+  </section>
+  <section class="wrap block two faq" id="faq">
+    <div><h2>Вопросы о курсе</h2><a class="textlink contact" href="https://vk.ru/dizainitys" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Задать свой вопрос</a></div>
+    <div>
+      <details><summary>Подойдёт ли курс, если я хочу оформить свой дом?</summary><p>Да. На курсе вы научитесь сочетать мебель и текстиль, выбирать свет и подбирать декор в рамках бюджета. Эти же навыки пригодятся в работе с заказчиками.</p></details>
+      <details><summary>Можно пройти только базовый курс?</summary><p>Да. Это самостоятельная программа на три месяца. Позже вы можете добавить нужные специализации по отдельности.</p></details>
+      <details><summary>Как проходит обучение?</summary><p>Вы получаете доступ к урокам и работаете над своим декор-проектом. Программу каждого месяца можно посмотреть на этой странице.</p></details>
+      <details><summary>Сколько длится полная программа?</summary><p>Ориентировочно шесть месяцев. Базовый курс длится три месяца. Продолжительность дополнительных курсов и расписание уточняются.</p></details>
+      <details id="diploma"><summary>Можно ли получить диплом?</summary><p>Да, диплом можно получить при прохождении полной программы: базового курса «Декоратор интерьера» и всех четырёх специализаций — хоумстейджинга, флиппинга, интерьерной фотографии и комплектации. Подробности оформления уточняйте у администратора.</p></details>
+      <details><summary>Как записаться на курс?</summary><p>Выберите базовый курс, добавьте нужные специализации или возьмите полную программу со скидкой 30%. Нажмите кнопку оплаты выбранного курса.</p></details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap row">
+  <a class="brand" href="#top"><img src="assets/logo.png" width="390" height="122" alt="DIZAINITYS"></a>
+  <a href="#faq">Вопросы о курсе</a><a href="https://vk.ru/dizainitys" target="_blank" rel="noopener">Сообщество ВКонтакте</a>
+</div></footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="row"><h3 id="viewer-title"></h3><button class="close" aria-label="Закрыть сравнение"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div id="expanded"></div>
+  <div class="viewer-controls" role="group" aria-label="Режим просмотра">
+    <button data-percent="100">Было</button><button data-percent="50">Сравнить</button><button data-percent="0">Стало</button>
+  </div>
+  <p class="note">Перемещайте разделитель, чтобы сравнить детали</p>
+</dialog>
+<dialog id="offer" aria-labelledby="offer-title">
+  <div class="row"><h3 id="offer-title">Оплата курса</h3><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <p id="payment-selection"></p><p class="cost" id="payment-total"></p>
+  <p>Оплата на сайте пока не подключена. Ссылку для покупки можно уточнить у администратора.</p>
+  <a class="btn" href="https://vk.ru/dizainitys" target="_blank" rel="noopener">Связаться с администратором</a>
+</dialog>
+<nav aria-label="Разделы сайта" style="display:flex;flex-wrap:wrap;gap:20px;padding:24px;justify-content:center;background:#102541;color:white"><a style="color:white" href="/">Главная</a><a style="color:white" href="/vk/">ПРОдвижение</a><a style="color:white" href="/ai/">Нейросети</a><a style="color:white" href="/gift/">Дизайн-бокс</a><a style="color:white" href="/account/">Личный кабинет</a></nav></body></html>

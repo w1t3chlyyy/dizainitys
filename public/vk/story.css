@@ -1,0 +1,34 @@
+.vkstory{display:grid;grid-template-columns: .9fr 1.1fr;align-items:center;gap:7%;padding-bottom:80px}
+.vkstory h2 span,#campaign h2 span{color:var(--blue)}
+.vkstory p,#campaign>p{margin:24px 0;max-width:760px;color:var(--copy);line-height:1.6}
+.toggleVK{display:flex;gap:4px;border-radius:16px;background:#eaf3ff;padding:5px;width:fit-content}
+.toggleVK button{border:0;border-radius:12px;padding:11px 17px;font-weight:600;background:none}
+.toggleVK button[aria-pressed=true],.vkdates,.vkbar b{background:var(--blue);color:white}
+.toggleVK button:hover{box-shadow:0 0 0 2px #076af144}
+.tipVK{padding-left:17px;border-left:3px solid var(--green);font-size:1rem;min-height:5em}
+.vkframe{box-shadow:0 20px 65px #18437021;border:1px solid var(--line);border-radius:25px;overflow:hidden;background:#fff}
+.vkbar,.vkidentity,.vktop,.vkdays{display:flex;align-items:center;gap:12px}
+.vkbar{padding:13px 5%;font-weight:650}.vkbar b{padding:5px;border-radius:10px;letter-spacing:-1px}.vkbar small{margin-left:auto}
+.vkframe small{display:block;color:#566981;font-weight:450}
+.vkcover{background:linear-gradient(90deg,#091932ca,transparent 95%),url(evening.webp) center 56%/cover;height:clamp(155px,16vw,225px);color:white;display:flex;flex-direction:column;justify-content:center;padding:5%;transition:background .45s}
+.vkcover strong{font:italic clamp(2rem,3.2vw,3rem) Georgia,serif}.vkcover span{font-size:.93rem}
+.vkbody{padding:4% 5%}.vkava{width:56px;height:56px;flex:none;border-radius:50%;background:#122d3a;color:#ffdfa0;display:grid;place-items:center;font-size:34px}
+.vkprice{margin:15px 0;font-weight:550}.vkdates,#vkplay{border:0;padding:12px 18px;border-radius:13px;font-weight:640}.vkdates{width:100%}.vkdates:hover{background:#095dc7}
+.vkpost{font-size:.94rem;color:var(--copy);padding-top:15px;margin-top:17px;border-top:1px solid var(--line)}.vkpost b{display:block;color:var(--ink);margin:5px 0}
+.plainVK .vkcover{background:url(day.webp) center/cover;color:transparent}.plainVK .vkava{background:#dae2eb;color:transparent}.plainVK .vkbody{padding-bottom:calc(4% + 52px)}
+.vkchat{margin-top:15px;font-size:.92rem}.vkchat div{border-radius:14px;background:#edf3fa;margin:8px 0;padding:10px 15px;max-width:87%}.vkchat div:first-of-type{background:#d9edff;margin-left:auto}
+#campaign{padding-bottom:70px}.vktop,.vkdays{justify-content:space-between;flex-wrap:wrap}
+.vkpanel{padding:clamp(20px,3.5vw,50px);background:radial-gradient(ellipse at 92% 0,#144776,transparent 62%),#0a203c;color:white;border-radius:26px}
+.vkpanel>.vktop strong{font-size:1.23rem}.vkpanel strong span{font-weight:400;color:#bdd3ee}
+#vkplay{color:#053932;background:#60f0bd;min-width:214px}#vkplay:hover{background:#a2ffdd}
+.vkmetrics{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin:32px 0}
+.vkmetrics div{color:#c4d8ef;font-size:.94rem}.vkmetrics strong{display:block;color:white;font-size:clamp(1.5rem,2.6vw,2.4rem);letter-spacing:-.04em;white-space:nowrap}
+.vkmetrics div:last-child strong{color:#60f0bd}
+.vkgraph{border-radius:17px;padding:20px;background:#ffffff09;border:1px solid #ffffff21;font-size:.92rem}
+.vkgraph i{display:inline-block;width:10px;height:10px;border-radius:100%;background:#64c5ff}.vkgraph i+i{background:#54efba}
+.vkgraph svg{display:block;margin-top:14px}.vkgraph input{width:100%;margin:0;cursor:ew-resize;accent-color:#59eabc;height:28px}
+.vkdays{font-size:.8rem;color:#ccdbf2;display:grid;grid-template-columns:repeat(8,1fr);gap:0}.vkdays span{text-align:center}.vkdays span:first-child{text-align:left}.vkdays span:last-child{text-align:right}
+#vkresult{margin-top:20px;font-weight:550;white-space:pre-wrap}
+@media(max-width:850px){.vkstory{grid-template-columns:1fr;gap:10px;padding-bottom:58px}.vkframe{max-width:620px;width:100%;margin:auto}.tipVK{min-height:0}.vkmetrics{grid-template-columns:repeat(3,1fr)}.vkmetrics div:last-child{grid-column:span 2}.vkpanel>.vktop strong{font-size:1rem}}
+@media(max-width:560px){.toggleVK,#vkplay{width:100%}.toggleVK button{flex:auto;font-size:.9rem;padding:11px 5px}.vkpanel{padding:17px}.vkmetrics{gap:13px 7px;margin:20px 0}.vkmetrics div,.vkgraph{font-size:.8rem}.vkmetrics strong{font-size:1.22rem}.vkgraph{padding:12px}.vkgraph svg{height:112px}.vkbody,.vkcover span,#vkresult{font-size:.89rem}.vkava{width:44px;height:44px}.vkpanel>.vktop strong span{display:none}}
+.vkdays{display:flex;gap:0;flex-wrap:nowrap}.vkdays span{width:16px;overflow:visible}.vkdays span:last-child{text-align:center}

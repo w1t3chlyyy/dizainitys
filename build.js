@@ -96,3 +96,26 @@ async function bundle(){
  await Promise.all(Array.from({length:6}, worker))
 }
 bundle().catch(err=>{console.error(err);process.exitCode=1})
+
+for(const dir of ['','vk/','ai/','decorator/','learn/','admin/','gift/']){
+ const file='public/'+dir+'index.html'
+ let html=fs.readFileSync(file,'utf8')
+ if(html.includes('id="dz-back"'))continue
+ const dest=['learn/','admin/'].includes(dir)?'/account/':'/'
+ const back=`<a id="dz-back" href="${dest}" aria-label="Назад" title="Назад"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>`
+ const style=`<style>#dz-back{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;flex:none;border-radius:50%;background:#eef4fb;color:#102f58;border:1px solid #d6e2f0;vertical-align:middle;cursor:pointer}#dz-back:hover,#dz-back:focus-visible{background:#10335d;color:white}#dz-back svg{width:22px;height:22px}.dz-start{display:flex;align-items:center;gap:clamp(5px,1vw,14px);min-width:0}.dz-start>a:not(#dz-back){min-width:0;flex-shrink:1}.dz-start img{max-width:100%;height:auto}@media(max-width:600px){.dz-start img{max-width:min(28vw,110px)}}${dir==='gift/'?'#dz-back{margin-right:12px}':''}</style>`
+ const script=`<script>document.getElementById('dz-back').addEventListener('click',function(e){
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ const nav=window.navigation
+ if(nav&&nav.currentEntry){
+  const prev=nav.entries().slice(0,nav.currentEntry.index).reverse().find(x=>x.url&&new URL(x.url).pathname!==location.pathname)
+  if(prev){e.preventDefault();nav.traverseTo(prev.key);return}
+ }
+ if(history.length>1&&(!nav||location.pathname==='/')){e.preventDefault();history.back()}
+ })</script>`
+ html=html.replace('<header>',style+'<header>')
+ if(dir==='gift/')html=html.replace('<header>','<header>'+back+script)
+ else html=html.replace(/(<header>\s*(?:<div class="wrap [^"]+">\s*)?)(<a [^>]+><img [^>]+><\/a>)/,'$1<div class="dz-start">'+back+'$2</div>'+script)
+ if(!html.includes('id="dz-back"'))throw Error('Missing back link '+file)
+ fs.writeFileSync(file,html)
+}

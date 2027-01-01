@@ -15,17 +15,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/gift/",
-      "destination": "https://dizainitys-design-start-box-hustlify.vercel.app/",
-      "permanent": false
-    },
-    {
-      "source": "/gift/:path*",
-      "destination": "https://dizainitys-design-start-box-hustlify.vercel.app/",
-      "permanent": false
-    }
   ]
 }
